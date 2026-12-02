@@ -324,12 +324,6 @@
       .auth-success { color: var(--accent-strong); font-size: 14px; font-weight: 600; min-height: 20px; margin-top: 8px; }
       .auth-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
       .auth-links button { background: none; border: none; color: var(--accent-strong); font-weight: 600; font-size: 14px; padding: 6px 2px; min-height: 36px; text-decoration: underline; text-underline-offset: 3px; }
-      .signed-in-banner {
-        display: none; margin-top: 14px; background: var(--accent-soft); border: 1px solid var(--line);
-        border-radius: 10px; padding: 11px 13px; font-size: 14px; color: var(--ink-2);
-      }
-      .signed-in-banner.show { display: block; }
-      .signed-in-banner strong { color: var(--ink); }
 
       /* ---------- Modal ---------- */
       .modal-backdrop {
@@ -629,7 +623,6 @@
           <button class="btn btn-ghost btn-small" id="signOutBtn" type="button" hidden>Sign out</button>
         </div>
       </div>
-      <div class="signed-in-banner" id="signedInBanner" role="status"></div>
       <div class="edition-banner" id="editionBanner" role="alert">
         <span id="editionBannerText"></span>
         <button class="btn btn-ghost btn-small" id="editionDismiss" type="button">Got it</button>
@@ -1797,7 +1790,6 @@
         var statusText = document.getElementById("accountText");
         var statusEmail = document.getElementById("accountEmail");
         var avatarEl = document.getElementById("accountAvatar");
-        var bannerEl = document.getElementById("signedInBanner");
 
         var mode = "signup"; // "signup" | "login" | "forgot"
         var signedIn = null; // { name, email } — mirrors the current Firebase user
@@ -2304,15 +2296,10 @@
           if (!signedIn) return;
           statusWrap.classList.add("signed-in");
           avatarEl.textContent = (signedIn.name || signedIn.email || "?").trim().charAt(0).toUpperCase() || "?";
-          statusText.textContent = signedIn.name ? ("Signed in as " + signedIn.name) : "Signed in";
+          statusText.textContent = signedIn.name || signedIn.email || "Signed in";
           statusEmail.textContent = "";
           openBtn.textContent = "Account";
           signOutBtn.hidden = false;
-          bannerEl.innerHTML = "";
-          var strong = document.createElement("strong");
-          strong.textContent = "Signed in as " + (signedIn.name || signedIn.email) + ".";
-          bannerEl.appendChild(strong);
-          bannerEl.classList.add("show");
           // Pre-fill the trial / payment form so the account matches the purchase
           var buyerEmail = document.getElementById("buyerEmail");
           var buyerName = document.getElementById("buyerName");
@@ -2328,8 +2315,6 @@
           statusEmail.textContent = "";
           openBtn.textContent = "Sign in / Sign up";
           signOutBtn.hidden = true;
-          bannerEl.classList.remove("show");
-          bannerEl.textContent = "";
         }
         function signOut() {
           if (auth) { auth.signOut().catch(function () { clearSignedInUI(); }); }
@@ -3329,7 +3314,7 @@
             // The Account button opens the side panel (profile, plan &
             // payments, feedback, sign out) once the panel script is in.
             if (window.__tlrPanel && window.__tlrPanel.open) { window.__tlrPanel.open(); return; }
-            bannerEl.scrollIntoView({ behavior: "smooth", block: "center" }); return;
+            return;
           }
           openModal(openBtn);
         });
