@@ -457,6 +457,7 @@
          the "Sign in / Sign up" button next to "Sign out". */
       .panel-actions[hidden] { display: none !important; }
       .panel-pay-row[hidden] { display: none !important; }
+      .panel-section[hidden] { display: none !important; }
       .plan-state-chip {
         display: inline-flex; align-items: center; gap: 6px;
         font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.02em;
@@ -4233,6 +4234,11 @@ var BOARD_TOTAL = 237543413;
           panel.querySelectorAll(".panel-pay-row").forEach(function (row) { row.hidden = isAdmin; });
           var planNote = document.querySelector("#panelPlanSection .chain-note");
           if (planNote) planNote.hidden = isAdmin;
+          // The owner reads feedback in the Admin section — he never
+          // sends feedback to himself, so the whole Feedback section
+          // stays hidden for him and shows for everyone else.
+          var fbSection = document.getElementById("panelFeedbackSection");
+          if (fbSection) fbSection.hidden = isAdmin;
           syncAdmin();
         }
 
