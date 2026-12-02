@@ -16,12 +16,12 @@
         --surface-2: #e9ede9;
         --ink: #0d1512;
         --ink-2: #44524b;
-        --ink-3: #71807a;
+        --ink-3: #5a6a63;
         --line: #d5dcd6;
         --accent: #0a7a58;
         --accent-strong: #065c43;
         --accent-soft: #dff0e8;
-        --gold: #b07d1e;
+        --gold: #8a5f14;
         --gold-soft: #f6ecd4;
         --danger: #b3402e;
         --radius: 14px;
@@ -441,7 +441,7 @@
       .board-pager .shown { font-family: var(--mono); font-size: 12.5px; color: var(--ink-2); }
       .star-btn {
         border: none; background: transparent; color: var(--ink-3); font-size: 17px; line-height: 1;
-        padding: 4px 6px 4px 0; min-height: 32px; min-width: 28px; vertical-align: 1px;
+        padding: 4px 6px 4px 0; min-height: 44px; min-width: 44px; vertical-align: 1px;
       }
       .star-btn:hover { color: var(--gold); }
       .star-btn.starred { color: var(--gold); }
@@ -458,6 +458,11 @@
       .board-scroll { height: 372px; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
       .board-scroll thead th { position: sticky; top: 0; background: var(--surface); z-index: 1; }
       .btn[hidden] { display: none !important; }
+      /* Without these, the flex layout on these rows beats the
+         hidden attribute — so a signed-in user would still see
+         the "Sign in / Sign up" button next to "Sign out". */
+      .panel-actions[hidden] { display: none !important; }
+      .panel-pay-row[hidden] { display: none !important; }
       .plan-state-chip {
         display: inline-flex; align-items: center; gap: 6px;
         font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.02em;
@@ -488,9 +493,10 @@
       .panel-title { font-weight: 700; font-size: 16px; flex: 1; white-space: nowrap; overflow: hidden; }
       .panel-icon-btn {
         border: 1px solid var(--line); background: transparent; color: var(--ink-2);
-        border-radius: 9px; width: 38px; height: 38px; min-height: 38px; flex: none;
+        border-radius: 9px; width: 44px; height: 44px; min-height: 44px; flex: none;
         display: inline-flex; align-items: center; justify-content: center; font-size: 15px;
       }
+      :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
       .panel-icon-btn:hover { border-color: var(--accent); color: var(--accent-strong); }
       .panel-profile { display: flex; gap: 12px; align-items: center; padding: 16px 14px 6px; }
       .panel-avatar {
@@ -538,6 +544,23 @@
         padding: 12px 13px; font-size: 14.5px; color: var(--ink-2); line-height: 1.55;
       }
       .feedback-guest .btn { width: 100%; margin-top: 10px; }
+      /* ---------- Admin (owner only) ---------- */
+      .admin-note { font-size: 13.5px; color: var(--ink-2); line-height: 1.55; margin: 0 0 10px; }
+      .admin-status { font-size: 13.5px; color: var(--ink-2); min-height: 18px; margin: 8px 0; }
+      .admin-status.err { color: var(--danger); font-weight: 600; }
+      .admin-summary { font-size: 14px; font-weight: 700; margin: 10px 0 4px; }
+      .admin-user { border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; margin-top: 10px; }
+      .admin-user-name { font-weight: 700; font-size: 14.5px; word-break: break-word; }
+      .admin-user-email { font-size: 13px; color: var(--ink-2); word-break: break-all; }
+      .admin-user-meta { font-size: 13.5px; color: var(--ink-2); line-height: 1.6; margin-top: 6px; }
+      .admin-user-meta strong { color: var(--ink); }
+      .admin-sub { font-size: 13px; font-weight: 700; margin: 10px 0 4px; }
+      .admin-fb { border-left: 3px solid var(--accent); padding: 6px 0 6px 10px; margin-top: 8px; font-size: 13.5px; line-height: 1.55; }
+      .admin-fb-type { font-weight: 700; }
+      .admin-fb-date { color: var(--ink-3); font-size: 12.5px; }
+      .admin-fb-msg { white-space: pre-wrap; word-break: break-word; }
+      .admin-pay { font-size: 13.5px; line-height: 1.6; word-break: break-all; }
+      .admin-empty { font-size: 13.5px; color: var(--ink-2); margin-top: 6px; }
       /* Collapsed (desktop): narrow icon strip — labels and section bodies hide, icons stay */
       .side-panel.collapsed .panel-label,
       .side-panel.collapsed .panel-section-body,
@@ -616,7 +639,7 @@
       <div class="hero">
         <div class="hero-grid">
           <div>
-            <span class="live-tag"><span class="live-dot"></span> RADAR-5 BOARD · 178 PROTOCOLS TRACKED</span>
+            <span class="live-tag"><span class="live-dot"></span> RADAR-6 BOARD · 178 PROTOCOLS TRACKED</span>
             <h1>See which protocols launch next, and <span class="hl">what they&rsquo;re worth</span> before the market prices them.</h1>
             <p class="hero-sub">This board prices protocols that don&rsquo;t have a token yet. The prices come from a model that was tested against real launches. Not a flat TVL multiple, not gut feel. Every protocol gets an estimated value, a range around it, and a score for how close it looks to launching.</p>
             <div class="hero-ctas">
@@ -628,7 +651,7 @@
           </div>
 
           <div class="radar-card" aria-label="Radar sweep showing the three highest-valued protocols on the current board">
-            <h3>Top signals · radar-5</h3>
+            <h3>Top signals · radar-6</h3>
             <svg class="radar-svg" viewBox="0 0 320 260" role="img" aria-label="Radar graphic with Steakhouse Financial, Gauntlet and Veda plotted as signals">
               <circle cx="160" cy="130" r="118" fill="none" stroke="var(--line)" stroke-width="1"/>
               <circle cx="160" cy="130" r="84" fill="none" stroke="var(--line)" stroke-width="1"/>
@@ -641,21 +664,21 @@
               </g>
               <circle cx="216" cy="82" r="5" fill="var(--accent)"/>
               <text class="blip-label" x="228" y="78">Steakhouse</text>
-              <text class="blip-label" x="228" y="92">$92.7M</text>
+              <text class="blip-label" x="228" y="92">$13.0M</text>
               <circle cx="104" cy="98" r="5" fill="var(--accent)" opacity="0.75"/>
               <text class="blip-label" x="30" y="86">Gauntlet</text>
-              <text class="blip-label" x="30" y="100">$73.8M</text>
+              <text class="blip-label" x="30" y="100">$9.7M</text>
               <circle cx="188" cy="182" r="5" fill="var(--accent)" opacity="0.55"/>
-              <text class="blip-label" x="200" y="186">Veda · $48.5M</text>
+              <text class="blip-label" x="200" y="186">Veda · $6.7M</text>
               <circle cx="160" cy="130" r="3" fill="var(--ink-3)"/>
             </svg>
-            <div class="formula" style="margin-top:6px;">Estimated values from the radar-5 model, taken from the current board</div>
+            <div class="formula" style="margin-top:6px;">Expected values from the radar-6 model, taken from the current board</div>
           </div>
         </div>
 
         <div class="stat-strip" role="list" aria-label="Board statistics">
           <div class="stat" role="listitem"><div class="num">178</div><div class="lbl">protocols on the board</div></div>
-          <div class="stat" role="listitem"><div class="num" id="statTotal">$1.51B</div><div class="lbl">in total estimated value</div></div>
+          <div class="stat" role="listitem"><div class="num" id="statTotal">$237.5M</div><div class="lbl">in total expected value</div></div>
           <div class="stat" role="listitem"><div class="num">40 / 40</div><div class="lbl">watchlist protocols, all covered</div></div>
           <div class="stat" role="listitem"><div class="num">128</div><div class="lbl">launched protocols the model was tested on</div></div>
         </div>
@@ -665,11 +688,11 @@
       <section id="board">
         <div class="sec-head">
           <h2 id="boardTitle">The board: free preview, top 10</h2>
-          <p id="boardIntro">These are the ten biggest estimated values on the board right now. Pro shows all 178 rows, with a value range, a launch-readiness score and farm efficiency for each protocol.</p>
+          <p id="boardIntro">These are the ten biggest expected values on the board right now. Pro shows all 178 rows, with implied values, value ranges, launch odds and farm economics for each protocol.</p>
         </div>
         <div class="trust-note">
           <span class="disc">These are estimates, not financial advice. Do your own research.</span><br />
-          Every number here is an estimate from the radar-5 model. The protocol behind it might launch late, launch in a different shape, or never launch at all. <strong id="trustDataAsOf">Data as of 2026-11-30 — DefiLlama.</strong> We tested the model by leaving one protocol out at a time across 128 that already launched. It scored log-RMSE 2.114 and MAE 1.578. In that test, TVL explained only about 19% of what a launch ended up being worth. That&rsquo;s why every row has a range, not just one number. <a href="#proof">See the model notes &amp; backtest</a>. Four protocols (Plume Vaults, OpenTrade, Sygnum FIUSD Liquidity Fund and Vault Street) have no TVL on DefiLlama right now. Their rows still show the 2026-11-14 values and are marked &ldquo;AS OF 2026-11-14&rdquo;.
+          Every number here is an estimate from the radar-6 model. The protocol behind it might launch late, launch in a different shape, or never launch at all. <strong id="trustDataAsOf">Data as of 2026-11-14 — DefiLlama.</strong> We tested the model two ways on 128 protocols that already launched: leave-one-out scored log-RMSE 2.114 and MAE 1.578, and a walk-forward test (fitted before 2025, tested after) scored 2.258 and 1.664 — both better than the old category multiples. The P10–P90 range held 81.3% of unseen launches in testing. In that test, TVL explained only about 19% of what a launch ended up being worth. That&rsquo;s why every row has a range, not just one number. <a href="#proof">See the model notes &amp; backtest</a>. All 758 protocols DefiLlama lists are accounted for: 178 on this board, 402 already trading, 56 exchanges, 11 versioned pools, 91 wrapped, staked and bridged products, and 20 below the floor. One honest quirk: protocols with no listing date get the highest launch odds (32.2%) because that group is the most tokenised in the snapshot — a data quirk, not a promise that a launch is near.
         </div>
         <div class="board-controls">
           <input type="search" id="boardSearch" placeholder="Search protocols by name…" aria-label="Search protocols by name" />
@@ -677,9 +700,9 @@
             <option value="">All categories</option>
           </select>
           <select id="boardSort" aria-label="Sort the board">
-            <option value="value">Sort: implied value</option>
+            <option value="value">Sort: expected value</option>
             <option value="readiness">Sort: launch readiness</option>
-            <option value="farm">Sort: farm efficiency</option>
+            <option value="farm">Sort: farm value / hour</option>
           </select>
           <button class="btn btn-ghost btn-small watch-toggle" id="watchToggle" type="button" aria-pressed="false">★ My watchlist</button>
         </div>
@@ -687,75 +710,75 @@
         <div class="board">
           <div class="board-head">
             <span class="t" id="boardHeadTitle">Implied valuation leaderboard</span>
-            <span class="s" id="boardHeadNote">MODEL RADAR-5 · DATA AS OF 2026-11-30 — DEFILLAMA</span>
+            <span class="s" id="boardHeadNote">MODEL RADAR-6 · DATA AS OF 2026-11-14 — DEFILLAMA</span>
             <span class="board-fresh" id="boardFreshness"></span>
             <span class="board-updating" id="boardUpdating" hidden>Updating…</span>
           </div>
           <div class="board-scroll" id="boardScroll" tabindex="0" aria-label="Protocol list — scrolls inside this window">
           <table>
             <thead>
-              <tr id="boardHeadRow"><th>#</th><th>Protocol</th><th class="num">Implied value</th><th class="num">Share of board</th></tr>
+              <tr id="boardHeadRow"><th>#</th><th>Protocol</th><th class="num">Expected value</th><th class="num">Share of board</th></tr>
             </thead>
             <tbody id="previewBody">
               <tr>
                 <td class="rank">01</td>
                 <td><span class="proto-name">Steakhouse Financial</span><span class="watch-badge">WATCHLIST</span></td>
-                <td class="num val" data-lbl="Implied value">$92,655,831</td>
-                <td class="num" data-lbl="Share of board">6.1%</td>
+                <td class="num val" data-lbl="Expected value">$12,991,239</td>
+                <td class="num" data-lbl="Share of board">5.5%</td>
               </tr>
               <tr>
                 <td class="rank">02</td>
                 <td><span class="proto-name">Gauntlet</span><span class="watch-badge">WATCHLIST</span></td>
-                <td class="num val" data-lbl="Implied value">$73,837,724</td>
-                <td class="num" data-lbl="Share of board">4.9%</td>
+                <td class="num val" data-lbl="Expected value">$9,711,657</td>
+                <td class="num" data-lbl="Share of board">4.1%</td>
               </tr>
               <tr>
                 <td class="rank">03</td>
                 <td><span class="proto-name">Veda</span><span class="watch-badge">WATCHLIST</span></td>
-                <td class="num val" data-lbl="Implied value">$48,485,649</td>
-                <td class="num" data-lbl="Share of board">3.2%</td>
+                <td class="num val" data-lbl="Expected value">$6,674,889</td>
+                <td class="num" data-lbl="Share of board">2.8%</td>
               </tr>
               <tr>
                 <td class="rank">04</td>
-                <td><span class="proto-name">USDD</span><span class="watch-badge">WATCHLIST</span></td>
-                <td class="num val" data-lbl="Implied value">$34,520,682</td>
-                <td class="num" data-lbl="Share of board">2.3%</td>
+                <td><span class="proto-name">Lightning Network</span><span class="watch-badge">WATCHLIST</span></td>
+                <td class="num val" data-lbl="Expected value">$6,514,954</td>
+                <td class="num" data-lbl="Share of board">2.7%</td>
               </tr>
               <tr>
                 <td class="rank">05</td>
-                <td><span class="proto-name">Upshift</span><span class="watch-badge">WATCHLIST</span></td>
-                <td class="num val" data-lbl="Implied value">$31,028,505</td>
-                <td class="num" data-lbl="Share of board">2.1%</td>
+                <td><span class="proto-name">Noble</span><span class="watch-badge">WATCHLIST</span></td>
+                <td class="num val" data-lbl="Expected value">$5,444,698</td>
+                <td class="num" data-lbl="Share of board">2.3%</td>
               </tr>
               <tr>
                 <td class="rank">06</td>
-                <td><span class="proto-name">Hive Protocol</span><span class="watch-badge">WATCHLIST</span></td>
-                <td class="num val" data-lbl="Implied value">$28,549,378</td>
-                <td class="num" data-lbl="Share of board">1.9%</td>
+                <td><span class="proto-name">USDD</span><span class="watch-badge">WATCHLIST</span></td>
+                <td class="num val" data-lbl="Expected value">$5,384,530</td>
+                <td class="num" data-lbl="Share of board">2.3%</td>
               </tr>
               <tr>
                 <td class="rank">07</td>
-                <td><span class="proto-name">Nonce Capital</span><span class="watch-badge">WATCHLIST</span></td>
-                <td class="num val" data-lbl="Implied value">$26,793,720</td>
-                <td class="num" data-lbl="Share of board">1.8%</td>
+                <td><span class="proto-name">Lofty</span><span class="watch-badge">WATCHLIST</span></td>
+                <td class="num val" data-lbl="Expected value">$4,992,990</td>
+                <td class="num" data-lbl="Share of board">2.1%</td>
               </tr>
               <tr>
                 <td class="rank">08</td>
-                <td><span class="proto-name">Plume Vaults</span><span class="watch-badge">WATCHLIST</span><span class="stale-badge">AS OF 2026-11-14</span></td>
-                <td class="num val" data-lbl="Implied value">$25,492,668</td>
-                <td class="num" data-lbl="Share of board">1.7%</td>
+                <td><span class="proto-name">RockawayX</span><span class="watch-badge">WATCHLIST</span></td>
+                <td class="num val" data-lbl="Expected value">$4,673,207</td>
+                <td class="num" data-lbl="Share of board">2.0%</td>
               </tr>
               <tr>
                 <td class="rank">09</td>
-                <td><span class="proto-name">OpenTrade</span><span class="watch-badge">WATCHLIST</span><span class="stale-badge">AS OF 2026-11-14</span></td>
-                <td class="num val" data-lbl="Implied value">$25,181,394</td>
-                <td class="num" data-lbl="Share of board">1.7%</td>
+                <td><span class="proto-name">Hive Protocol</span><span class="watch-badge">WATCHLIST</span></td>
+                <td class="num val" data-lbl="Expected value">$4,462,433</td>
+                <td class="num" data-lbl="Share of board">1.9%</td>
               </tr>
               <tr>
                 <td class="rank">10</td>
-                <td><span class="proto-name">RockawayX</span><span class="watch-badge">WATCHLIST</span></td>
-                <td class="num val" data-lbl="Implied value">$24,836,897</td>
-                <td class="num" data-lbl="Share of board">1.6%</td>
+                <td><span class="proto-name">Symbiotic</span><span class="watch-badge">WATCHLIST</span></td>
+                <td class="num val" data-lbl="Expected value">$4,344,643</td>
+                <td class="num" data-lbl="Share of board">1.8%</td>
               </tr>
               <tr class="locked-row">
                 <td class="rank">···</td>
@@ -769,7 +792,7 @@
             <span class="shown" id="boardShown" role="status"></span>
           </div>
           <div class="board-foot">
-            <p>Pro rows also show a value range (worked out from the spread in the category), a launch-readiness score from 0 to 100, and farm efficiency: estimated value per $100 farmed. Rows marked &ldquo;AS OF 2026-11-14&rdquo; belong to protocols DefiLlama has no TVL for at the moment. They keep their last values until DefiLlama lists them again.</p>
+            <p>Pro rows also show the implied value, a conformal value range (P10–P90, tested on unseen launches), launch odds, and farm economics: net value per hour, break-even and minimum capital. Rows marked &ldquo;AS OF&rdquo; belong to protocols DefiLlama has no TVL for at the moment. They keep their last values until DefiLlama lists them again.</p>
             <button class="btn btn-primary" id="boardTrialBtn" data-plan="Pro">Start free trial</button>
             <span class="plan-state-chip" id="boardPlanChip" hidden></span>
           </div>
@@ -780,7 +803,7 @@
       <section id="model">
         <div class="sec-head">
           <h2>Try the model yourself</h2>
-          <p>This is a small working demo of how radar-5 prices a protocol. Most tools just multiply TVL by one flat number. Radar-5 doesn&rsquo;t do that. Bigger protocols are worth less per dollar of TVL, and a category only counts for as much as its track record earns.</p>
+          <p>This is a small working demo of how radar-6 prices a protocol. Most tools just multiply TVL by one flat number. Radar-6 doesn&rsquo;t do that. Bigger protocols are worth less per dollar of TVL, and a category only counts for as much as its track record earns. Radar-6 then multiplies that value by launch odds — how often protocols of the same age have launched — to get the expected value the board ranks by. The growth, maturity and chain adjustments the old model used are gone: they made both held-out tests worse, so they were dropped.</p>
         </div>
         <div class="calc-grid">
           <div class="panel">
@@ -813,7 +836,7 @@
             </div>
             <div class="calc-result">
               <div class="big" id="blendVal">$13.0M</div>
-              <div class="cap">radar-5 estimate for the protocol in part 1, category included</div>
+              <div class="cap">radar-6 estimate for the protocol in part 1, category included</div>
             </div>
             <div class="calc-rows">
               <div class="row"><span>Shrink weight on category</span><span id="shrinkW">50%</span></div>
@@ -827,8 +850,8 @@
       <!-- ============ PROOF ============ -->
       <section id="proof">
         <div class="sec-head">
-          <h2>Why radar-5 replaced radar-4</h2>
-          <p>Before a new version goes live, we test it against 128 protocols that already launched, leaving one out at a time. Radar-5 made smaller errors than radar-4 on both measures, so we dropped radar-4.</p>
+          <h2>What radar-6 kept — and what it dropped</h2>
+          <p>Before a new version goes live, we test it against 128 protocols that already launched, leaving one out at a time — and again on a walk-forward split, fitted before 2025 and tested after. Radar-6 keeps radar-5&rsquo;s pricing (same leave-one-out score, 2.114) and adds launch odds, conformal ranges that held 81.3% of unseen launches, and costed farm plans. What it dropped: the growth, maturity and chain adjustments. Each of them lost on <em>both</em> held-out tests, so they were making the board worse, not better.</p>
         </div>
         <div class="proof-grid">
           <div class="chart-panel">
@@ -860,10 +883,10 @@
               <span>Steakhouse Financial</span>
               <span class="old">$683.2M</span>
               <span class="arrow">→</span>
-              <span class="new">$92.7M</span>
+              <span class="new">$104.3M</span>
             </div>
-            <p>Radar-5 fixed it. Value still grows with TVL, just more slowly the bigger a protocol gets, which is how launches actually seem to price size. Most of the improvement in the backtest came from that one change.</p>
-            <p style="margin-bottom:0;">Every protocol on the full board also gets a range, built from the spread in its category. You see the honest spread instead of one number pretending to be exact.</p>
+            <p>Radar-5 fixed it. Value still grows with TVL, just more slowly the bigger a protocol gets, which is how launches actually seem to price size. Most of the improvement in the backtest came from that one change. Radar-6 now shows $13.0M expected for it — the $104.3M implied value times its 12.5% launch odds.</p>
+            <p style="margin-bottom:0;">Every protocol on the full board also gets a conformal range — P10 to P90, calibrated on launches the model had not seen — and launch odds from the peer record. You see the honest spread instead of one number pretending to be exact.</p>
           </div>
         </div>
       </section>
@@ -877,15 +900,15 @@
         <div class="feat-list">
           <div class="feat">
             <h3><span class="n">01</span> The full 178-protocol board</h3>
-            <p>Every pre-token protocol we track, with its estimated value and its share of the board&rsquo;s $1.51B total. You can sort it and filter it by category.</p>
+            <p>Every pre-token protocol we track, ranked by expected value, with its share of the board&rsquo;s $237.5M expected total ($1.85B implied). You can sort it and filter it by category.</p>
           </div>
           <div class="feat">
             <h3><span class="n">02</span> A range, not one number</h3>
-            <p>Each protocol shows a range based on how spread out its category is. A wide range means the category is hard to price. Worth knowing before you put money into a farm.</p>
+            <p>Each protocol shows a conformal P10–P90 range, tested on launches the model had not seen. A wide range means the category is hard to price. Worth knowing before you put money into a farm.</p>
           </div>
           <div class="feat">
             <h3><span class="n">03</span> Launch-readiness score</h3>
-            <p>A score from 0 to 100 for how close a protocol looks to launching. Sort by it when you want things that are valuable and probably soon, not just valuable someday.</p>
+            <p>A score from 0 to 100 for how close a protocol looks to launching, plus launch odds from the peer record. Sort by them when you want things that are valuable and probably soon, not just valuable someday.</p>
           </div>
           <div class="feat">
             <h3><span class="n">04</span> The 40-protocol watchlist</h3>
@@ -893,7 +916,7 @@
           </div>
           <div class="feat">
             <h3><span class="n">05</span> Farm efficiency</h3>
-            <p>Estimated value per $100 farmed in points programmes. It shows where a dollar of farming buys the most expected value at launch.</p>
+            <p>Net value per hour of farming, break-even and minimum capital for each protocol. It shows where an hour of farming buys the most expected value at launch.</p>
           </div>
           <div class="feat">
             <h3><span class="n">06</span> Model notes &amp; changelog</h3>
@@ -923,7 +946,7 @@
             <ul>
               <li>Top 10 protocols by implied value</li>
               <li>Board totals &amp; model notes</li>
-              <li>The radar-5 model demo</li>
+              <li>The radar-6 model demo</li>
               <li class="off">Full 178-protocol board</li>
               <li class="off">Readiness scores &amp; value intervals</li>
               <li class="off">Watchlist &amp; farm efficiency</li>
@@ -938,14 +961,14 @@
             <p class="blurb">The full board. Built for people farming points and getting in early.</p>
             <ul>
               <li>All 178 protocols, every edition</li>
-              <li>Value intervals from category spread</li>
+              <li>Conformal value intervals, tested on unseen launches</li>
               <li>0–100 launch-readiness scores</li>
               <li>Full 40-protocol watchlist</li>
-              <li>Farm efficiency rankings</li>
+              <li>Farm economics: net per hour, break-even, minimum capital</li>
               <li>New-edition alerts</li>
             </ul>
             <button class="btn btn-primary" data-plan="Pro">Start 7-day free trial</button>
-            <button class="btn btn-ghost" data-plan="Pro" data-mode="pay" style="margin-top:8px;">Pay now — $7</button>
+            <button class="btn btn-ghost" data-plan="Pro" data-mode="pay" data-paynow data-m="Pay now — $7" data-y="Pay now — $70" style="margin-top:8px;">Pay now — $7</button>
           </div>
           <div class="tier">
             <div class="plan">Team</div>
@@ -961,7 +984,7 @@
               <li class="off">Custom category models</li>
             </ul>
             <button class="btn btn-primary" data-plan="Team" style="background:var(--ink);color:var(--bg);">Start 7-day free trial</button>
-            <button class="btn btn-ghost" data-plan="Team" data-mode="pay" style="margin-top:8px;">Pay now — $15</button>
+            <button class="btn btn-ghost" data-plan="Team" data-mode="pay" data-paynow data-m="Pay now — $15" data-y="Pay now — $150" style="margin-top:8px;">Pay now — $15</button>
           </div>
         </div>
         <div class="founding">
@@ -978,15 +1001,15 @@
         <div class="faq">
           <details>
             <summary>How does the radar price a protocol that has no token yet?</summary>
-            <div class="a"><p>In two steps. First, a regression of market cap against TVL across 128 protocols that already launched gives a starting value based on size (slope 0.522). Then the category&rsquo;s median multiple is mixed in with a weight of n/(n+12), so a category with only a few launches can&rsquo;t pull the estimate around. Each row also shows a range, based on the spread in its category.</p></div>
+            <div class="a"><p>In two steps. First, a regression of market cap against TVL across 128 protocols that already launched gives a starting value based on size (slope 0.522), times a shrunk category factor — a category&rsquo;s track record nudges the number up or down, and a category with only a few launches barely moves it. Second, that implied value is multiplied by launch odds: how often protocols of the same age have launched (5.3% under 6 months up to 28.7% over 3 years, 32.2% when the listing date is unknown — that last group is the most tokenised in the snapshot, which is a data quirk, not a promise). The board ranks by that expected value. Each row also shows a conformal P10–P90 range, tested on unseen launches. The growth, maturity and chain adjustments the old model used are gone — they made both held-out tests worse.</p></div>
           </details>
           <details>
             <summary>How accurate is it, honestly?</summary>
-            <div class="a"><p>Honestly? It&rsquo;s a model, not a crystal ball. Tested leave-one-out on 128 launched protocols, radar-5 scored log-RMSE 2.114 and MAE 1.578. Radar-4 managed 2.302 and 1.795, so radar-5 is better. But TVL alone explained only about 19% of what launches ended up worth (R&sup2; 0.194), and pricing something before it exists is uncertain by nature. That&rsquo;s why every row has a range. Treat the board as a ranked starting point for your own research, not a promise.</p></div>
+            <div class="a"><p>Honestly? It&rsquo;s a model, not a crystal ball. Tested leave-one-out on 128 launched protocols, radar-6 scored log-RMSE 2.114 and MAE 1.578, and on a walk-forward test (fitted before 2025, tested after) 2.258 and 1.664 — both better than the old category multiples (2.302 / 1.795 and 2.589 / 1.915). The P10–P90 range held 81.3% of unseen launches. But TVL alone explained only about 19% of what launches ended up being worth (R&sup2; 0.194), and pricing something before it exists is uncertain by nature. That&rsquo;s why every row has a range. Treat the board as a ranked starting point for your own research, not a promise.</p></div>
           </details>
           <details>
             <summary>What do I get with Pro?</summary>
-            <div class="a"><p>The full board of 178 protocols in every edition: estimated values, ranges, launch-readiness scores, the 40-protocol watchlist and farm efficiency. You also hear when a new edition is out, and you get the notes explaining what changed in the model.</p></div>
+            <div class="a"><p>The full board of 178 protocols in every edition: expected values, implied values, ranges, launch odds and readiness scores, the 40-protocol watchlist and farm economics (net per hour, break-even, minimum capital). You also hear when a new edition is out, and you get the notes explaining what changed in the model.</p></div>
           </details>
           <details>
             <summary>How does the free trial work?</summary>
@@ -994,7 +1017,7 @@
           </details>
           <details>
             <summary>How do I pay after my trial?</summary>
-            <div class="a"><p>Pay when your trial ends, or sooner if you&rsquo;d rather. It&rsquo;s USDC, on Solana or any EVM chain. Tap &ldquo;Pay now&rdquo; on your plan and pick a network in the checkout. Solana uses the Solana wallet. Ethereum, Base, Arbitrum, Polygon and other EVM chains all use the same 0x wallet. Send the exact amount shown ($7 for Pro, $15 for Team per month; $70 or $150 per year), then paste your transaction hash and tap &ldquo;Verify payment &amp; activate&rdquo;. The page checks the transaction on the blockchain itself: the right amount of USDC arriving at that wallet. If it checks out, your access switches on. If the page can&rsquo;t reach the chain, you can still copy a confirmation and send it to the seller. Founding members keep the $5/month rate for life after their trial.</p></div>
+            <div class="a"><p>Pay when your trial ends, or sooner if you&rsquo;d rather. It&rsquo;s USDC, on Solana or any EVM chain. Tap &ldquo;Pay now&rdquo; on your plan and pick a network in the checkout. Solana uses the Solana wallet. Ethereum, Base, Arbitrum, Polygon and other EVM chains all use the same 0x wallet. Send the exact amount shown ($7 for Pro, $15 for Team per month; $70 or $150 per year) in one transaction — a part-payment on its own can&rsquo;t activate the plan — then paste your transaction hash and tap &ldquo;Verify payment &amp; activate&rdquo;. The page checks the transaction on the blockchain itself: the right amount of USDC arriving at that wallet. If it checks out, your access switches on. If the page can&rsquo;t reach the chain, you can still copy a confirmation and send it to the seller. &ldquo;Other EVM&rdquo; has no automatic check: use the copy-to-seller fallback and the seller checks it by hand. Founding members keep the $5/month rate for life after their trial, even if they tap the ordinary Pro button.</p></div>
           </details>
           <details>
             <summary>Can I cancel?</summary>
@@ -1012,7 +1035,7 @@
       </section>
 
       <footer>
-        <p><strong>Token Launch Radar</strong>. The board above is the current radar-5 edition: 178 protocols, <span id="footerTotal">$1,506,726,482 total implied value</span>. The model is radar-5: a log-log size regression (slope 0.522, intercept 6.965), category shrinkage of n/(n+12), tested leave-one-out on 128 launched protocols.</p>
+        <p><strong>Token Launch Radar</strong>. The board above is the current radar-6 edition: 178 protocols, <span id="footerTotal">$1,850,088,087 total implied value · $237,543,413 expected</span>. The model is radar-6: a log-log size regression (slope 0.522, intercept 6.965), shrunk category factors, launch odds by age, tested leave-one-out (2.114 / 1.578) and walk-forward (2.258 / 1.664) on 128 launched protocols.</p>
         <p>These values are estimates. They aren&rsquo;t guarantees and they aren&rsquo;t financial advice. Some of these protocols will never launch a token.</p>
         <div class="brand-line">
           <span class="brand-mark" aria-label="Ghudtrade">Ghudtrade</span>
@@ -1103,13 +1126,18 @@
           <button type="button" class="chain-btn" data-network="base" aria-pressed="false"><span class="dot"></span> Base</button>
           <button type="button" class="chain-btn" data-network="arbitrum" aria-pressed="false"><span class="dot"></span> Arbitrum</button>
           <button type="button" class="chain-btn" data-network="polygon" aria-pressed="false"><span class="dot"></span> Polygon</button>
-          <button type="button" class="chain-btn" data-network="evm" aria-pressed="false"><span class="dot"></span> Other EVM</button>
+          <button type="button" class="chain-btn" data-network="evm" aria-pressed="false"><span class="dot"></span> Other EVM · manual check</button>
         </div>
         <p class="chain-note" id="chainNote">Solana has its own wallet. All EVM chains (Ethereum, Base, Arbitrum, Polygon and others) share one 0x wallet. Just send on the network you picked.</p>
 
+        <div class="pay-gate" id="payGate" hidden>
+          <strong>Sign in first to see the payment wallet.</strong>
+          <p>Trials and payments belong to your account, so the wallet address only shows after you sign in. Nothing can be sent until then.</p>
+          <button class="btn btn-primary" id="payGateSignIn" type="button">Sign in / Sign up</button>
+        </div>
         <div class="step-label" id="walletStepLabel">2 · Send USDC to this Solana wallet</div>
-        <div class="wallet-box">
-          <div class="wallet-addr" id="walletAddr">3aJPe23f3hW6izFJS9FJRZiGDdu2qZwASoqiQaADqQha</div>
+        <div class="wallet-box" id="walletBox">
+          <div class="wallet-addr" id="walletAddr">Sign in to see the wallet address</div>
           <div class="wallet-actions">
             <button class="btn btn-primary" id="copyWalletBtn" type="button">Copy wallet address</button>
             <a class="btn btn-ghost" id="explorerLink" href="https://solscan.io/account/3aJPe23f3hW6izFJS9FJRZiGDdu2qZwASoqiQaADqQha" target="_blank" rel="noopener">View on Solscan ↗</a>
@@ -1149,7 +1177,7 @@
       <div class="modal">
         <button class="modal-close" id="trialPopupClose" aria-label="Dismiss trial offer">✕</button>
         <h2 id="trialPopupTitle">Start your free week of Pro</h2>
-        <p class="sub">Welcome in. Your new account comes with one free week of Pro: the full board of 178 protocols, with value ranges, launch-readiness scores and farm efficiency. Nothing to pay today. When the week ends, pay to keep it or let it lapse and owe nothing.</p>
+        <p class="sub">Welcome in. Your new account comes with one free week of Pro: the full board of 178 protocols, with expected values, value ranges, launch odds and farm economics. Nothing to pay today. When the week ends, pay to keep it or let it lapse and owe nothing.</p>
         <div class="trial-info">
           <strong>Start it now and the full board opens straight away.</strong> After that, the top of the page shows your trial and how many days you have left.
         </div>
@@ -1159,6 +1187,22 @@
           <button class="btn btn-ghost" id="trialPopupDismiss" type="button">Not now</button>
         </div>
         <p class="chain-note" style="margin-top:12px;">You only see this once, and only because your account is new. Close it and you can still start the trial later, from the &ldquo;Start 7-day free trial&rdquo; buttons on the page.</p>
+      </div>
+    </div>
+
+    <!-- ============ USERNAME POPUP — first sign-in without a username ============ -->
+    <div class="modal-backdrop" id="usernamePopupBackdrop" role="dialog" aria-modal="true" aria-labelledby="usernamePopupTitle">
+      <div class="modal">
+        <button class="modal-close" id="usernamePopupClose" aria-label="Dismiss">✕</button>
+        <h2 id="usernamePopupTitle">What should we call you?</h2>
+        <p class="sub">Pick a username — it&rsquo;s the name shown on your account, and the name the owner sees in the user list.</p>
+        <label for="usernameInput">Username</label>
+        <input type="text" id="usernameInput" placeholder="Pick a username" autocomplete="nickname" maxlength="40" />
+        <div class="pay-status" id="usernamePopupStatus" role="status"></div>
+        <div class="modal-actions">
+          <button class="btn btn-primary" id="usernamePopupSave" type="button">Save username</button>
+          <button class="btn btn-ghost" id="usernamePopupDismiss" type="button">Not now</button>
+        </div>
       </div>
     </div>
 
@@ -1231,6 +1275,7 @@
           </div>
         </div>
       </section>
+
     </aside>
 
     <script>
@@ -1306,6 +1351,12 @@
           document.querySelectorAll("[data-per]").forEach(function (el) {
             el.textContent = yearly ? el.getAttribute("data-y") : el.getAttribute("data-m");
           });
+          /* Pay-now buttons carry the amount in their label, so they
+             must follow the same toggle — yearly means $70/$150, not
+             the $7/$15 the button showed before. */
+          document.querySelectorAll("[data-paynow]").forEach(function (el) {
+            el.textContent = yearly ? el.getAttribute("data-y") : el.getAttribute("data-m");
+          });
         }
         btnM.addEventListener("click", function () { setBilling(false); });
         btnY.addEventListener("click", function () { setBilling(true); });
@@ -1372,9 +1423,12 @@
           var end = new Date(start.getTime() + 7 * 24 * 60 * 60 * 1000);
           return { start: start, end: end, startLabel: fmtDate(start), endLabel: fmtDate(end) };
         }
-        function priceFor(plan) {
+        function priceFor(plan, founding) {
           var yearly = btnY.getAttribute("aria-pressed") === "true";
-          if (plan.indexOf("Founding") !== -1) return { label: "$5/month (founding, locked for life)", amount: 5, per: "/month · founding" };
+          /* Founding is a flag on the account, never part of the plan
+             name: a founding member pays $5/mo for Pro for life, however
+             they reach the checkout. */
+          if (founding || (plan && plan.indexOf("Founding") !== -1)) return { label: "$5/month (founding, locked for life)", amount: 5, per: "/month · founding" };
           if (plan === "Team") return yearly ? { label: "$150/year", amount: 150, per: "/year" } : { label: "$15/month", amount: 15, per: "/month" };
           return yearly ? { label: "$70/year", amount: 70, per: "/year" } : { label: "$7/month", amount: 7, per: "/month" };
         }
@@ -1442,17 +1496,49 @@
               modalFooterNote.appendChild(document.createTextNode("."));
             }
           }
-          walletAddrEl.textContent = net.wallet;
+          if (window.__tlrUser) walletAddrEl.textContent = net.wallet;
           walletStepLabel.textContent = "2 · Send USDC to this " + net.label + " wallet";
           explorerLink.href = net.explorer;
           explorerLink.textContent = "View on " + net.explorerName + " ↗";
           warnAmountEl.textContent = currentAmount + " USDC";
           warnPlanEl.textContent = currentPlan;
           payWarningEl.firstElementChild.textContent = net.sendNote;
+          /* The full amount has to arrive in ONE transaction: a
+             part-payment on its own cannot activate the plan, and a
+             second transaction cannot be combined with it automatically.
+             Say so here, before anyone sends. */
+          var warnTail = payWarningEl.querySelector(".warn-tail");
+          if (!warnTail) {
+            warnTail = document.createElement("span");
+            warnTail.className = "warn-tail";
+            payWarningEl.appendChild(warnTail);
+          }
+          warnTail.textContent = " Send the full " + currentAmount + " USDC in one transaction — a part-payment cannot activate the plan on its own.";
+          /* "Other EVM" has no automatic check: say so before the user
+             sends, not after. The copy-to-seller fallback below is the
+             way in for that network. */
+          if (currentNetwork === "evm") {
+            chainNoteEl.textContent = "Other EVM — manual check only. There is no automatic verification for this network: send the USDC, then use the copy-to-seller fallback below and the seller checks the transaction by hand.";
+          }
+          /* Guest gate: the wallet only shows to a signed-in account.
+             Guests see the sign-in gate instead — no wallet address, no
+             way to send USDC before signing in. */
+          var gateEl = document.getElementById("payGate");
+          var walletBoxEl = document.getElementById("walletBox");
+          var signedInNow = !!window.__tlrUser;
+          if (gateEl) gateEl.hidden = signedInNow;
+          if (walletBoxEl) walletBoxEl.hidden = !signedInNow;
+          if (payStepsEl) payStepsEl.hidden = !signedInNow;
+          payWarningEl.hidden = !signedInNow;
+          walletAddrEl.textContent = signedInNow ? net.wallet : "Sign in to see the wallet address";
+          if (explorerLink) explorerLink.style.display = signedInNow ? "" : "none";
+
           txLabelEl.textContent = net.txLabel;
           txInput.placeholder = net.txPlaceholder;
           chainNoteEl.textContent = currentNetwork === "solana"
             ? "You picked Solana, so send USDC (SPL) to the Solana wallet below. EVM chains use a different 0x wallet. Switch above if you\u2019d rather pay on Ethereum, Base or Arbitrum."
+            : currentNetwork === "evm"
+            ? "Other EVM \u2014 manual check only. There is no automatic verification for this network: send the USDC, then use the copy-to-seller fallback below and the seller checks the transaction by hand."
             : "You picked " + net.label + ". All EVM chains share the same 0x wallet below. Send USDC on " + net.label + " only, to that exact address.";
           document.querySelectorAll("[data-network]").forEach(function (b) {
             var active = b.getAttribute("data-network") === currentNetwork;
@@ -1461,6 +1547,21 @@
           });
           updateRequest();
         }
+        /* If the account state changes while this modal is open — e.g. a
+           founding member signs in from the top of the page instead of
+           the gate button — the gate, wallet and price must catch up at
+           once. Without this, the modal keeps showing the guest gate
+           and the non-founding price until it is closed and reopened. */
+        window.__tlrAccessListeners = window.__tlrAccessListeners || [];
+        window.__tlrAccessListeners.push(function (access) {
+          if (!backdrop || !backdrop.classList.contains("open")) return;
+          var foundingNow = !!(access && access.founding && currentPlan === "Pro");
+          var p = priceFor(currentPlan, foundingNow);
+          window.__tlrFounding = foundingNow;
+          currentPrice = p.label;
+          currentAmount = p.amount;
+          updatePayment();
+        });
         function updateRequest() {
           var net = NETWORKS[currentNetwork] || NETWORKS.solana;
           var name = nameInput.value.trim() || "(your name/handle)";
@@ -1503,8 +1604,15 @@
         if (btnTrialMode) btnTrialMode.addEventListener("click", function () { setMode("trial"); });
         if (btnPayMode) btnPayMode.addEventListener("click", function () { setMode("pay"); });
         function openModal(plan, trigger, mode) {
-          var p = priceFor(plan);
-          currentPlan = plan;
+          /* Plan names are "Pro" or "Team"; founding is a flag. A
+             founding member tapping ordinary Pro still pays $5/mo. */
+          var accessNow = (window.TLR && window.TLR.getAccess) ? window.TLR.getAccess() : null;
+          var foundingPlan = !!(plan && plan.indexOf("Founding") !== -1);
+          var basePlan = foundingPlan ? "Pro" : plan;
+          var foundingNow = foundingPlan || !!(accessNow && accessNow.founding && basePlan === "Pro");
+          var p = priceFor(basePlan, foundingNow);
+          currentPlan = basePlan;
+          window.__tlrFounding = foundingNow;
           currentPrice = p.label;
           currentAmount = p.amount;
           currentMode = mode === "pay" ? "pay" : "trial";
@@ -1515,7 +1623,7 @@
             if (!emailInput.value && fu.email) emailInput.value = fu.email;
             if (!nameInput.value && fu.name) nameInput.value = fu.name;
           }
-          modalPlan.textContent = plan;
+          modalPlan.textContent = basePlan;
           copyOk.textContent = "";
           if (payStatusEl) { payStatusEl.textContent = ""; payStatusEl.className = "pay-status"; }
           if (walletCopyOk) walletCopyOk.textContent = "";
@@ -1535,6 +1643,12 @@
 
         document.querySelectorAll("[data-plan]").forEach(function (btn) {
           btn.addEventListener("click", function () { openModal(btn.getAttribute("data-plan"), btn, btn.getAttribute("data-mode")); });
+        });
+        var payGateSignIn = document.getElementById("payGateSignIn");
+        if (payGateSignIn) payGateSignIn.addEventListener("click", function () {
+          closeModal();
+          var authBtn = document.getElementById("openAuthBtn");
+          if (authBtn) authBtn.click();
         });
         document.getElementById("modalClose").addEventListener("click", closeModal);
         document.getElementById("modalCancel").addEventListener("click", closeModal);
@@ -1573,7 +1687,9 @@
             case "not-found":
               return "That transaction wasn\u2019t found on " + net + " yet. If you just sent it, wait a minute for it to confirm, double-check the hash, and try again.";
             case "wrong-amount":
-              return "The payment reached the wallet but it\u2019s short: the transaction shows " + res.amount + " USDC and this plan needs " + currentAmount + " USDC. Send the difference in a new transaction, or use the copy-to-seller fallback below.";
+              return "The payment reached the wallet but it\u2019s short: the transaction shows " + res.amount + " USDC and this plan needs " + currentAmount + " USDC in one transaction. A top-up in a second transaction can\u2019t be combined automatically, so send the full " + currentAmount + " USDC in one new transaction — or use the copy-to-seller fallback below and the seller can add the two together by hand.";
+            case "bad-hash":
+              return "That doesn\u2019t look like a transaction hash for this network — check for a missing or extra character and try again. Nothing was sent to the network to check it.";
             case "wrong-recipient":
               return "That transaction didn\u2019t send USDC to this page\u2019s wallet. Check the address you sent to against the wallet in step 2, on the network you picked.";
             case "wrong-token":
@@ -1603,7 +1719,7 @@
           if (currentMode === "trial") {
             actionBtn.disabled = true;
             setPayStatus("Starting your free trial\u2026", "");
-            api.startTrial(currentPlan).then(function (res) {
+            api.startTrial(currentPlan, window.__tlrFounding).then(function (res) {
               actionBtn.disabled = false;
               if (trialStartEl && res.trialStart) trialStartEl.textContent = fmtDate(res.trialStart);
               if (trialEndEl && res.trialEnd) trialEndEl.textContent = fmtDate(res.trialEnd);
@@ -1621,6 +1737,12 @@
           // Pay mode: verify the pasted transaction on-chain before anything activates.
           var tx = (txInput.value || "").trim();
           if (!tx) { setPayStatus("Paste your transaction hash / signature first (step 3) — the payment is checked on-chain before anything is activated.", "err"); txInput.focus(); return; }
+          /* Hash-format check first: a mistyped hash is caught here,
+             before any network call, with a plain message. */
+          if (window.TLR && window.TLR.validateTxHash) {
+            var fmt = window.TLR.validateTxHash(currentNetwork, tx);
+            if (!fmt.ok) { setPayStatus(fmt.message, "err"); txInput.focus(); return; }
+          }
           if (currentNetwork === "evm") {
             setPayStatus("Automatic checking needs a named network — pick Ethereum, Base, Arbitrum or Polygon above (they all use the same 0x wallet), then verify again. Or use the copy-to-seller fallback below.", "err");
             return;
@@ -1628,7 +1750,7 @@
           var period = currentPrice.indexOf("/year") !== -1 ? "year" : "month";
           actionBtn.disabled = true;
           setPayStatus("Checking your transaction on " + (NETWORKS[currentNetwork] || NETWORKS.solana).label + "\u2026", "");
-          api.verifyAndActivate({ plan: currentPlan, amount: currentAmount, period: period, network: currentNetwork, txHash: tx }).then(function (res) {
+          api.verifyAndActivate({ plan: currentPlan, amount: currentAmount, period: period, network: currentNetwork, txHash: tx, founding: window.__tlrFounding }).then(function (res) {
             actionBtn.disabled = false;
             if (res && res.ok) {
               setPayStatus("Payment checked out on-chain: " + res.amount + " USDC received. " + currentPlan + " is active on your account until " + (res.paidUntil ? fmtDate(res.paidUntil) : "the end of the period") + ", and the full board is open below.", "ok");
@@ -1717,8 +1839,18 @@
           } catch (e) { /* storage blocked (e.g. private mode) — session lasts for this visit only */ }
         }
         function loadStoredSession() {
-          try { var raw = localStorage.getItem(SESSION_KEY); return raw ? JSON.parse(raw) : null; }
-          catch (e) { return null; }
+          try {
+            var raw = localStorage.getItem(SESSION_KEY);
+            if (!raw) return null;
+            var parsed = JSON.parse(raw);
+            if (!parsed || typeof parsed.refreshToken !== "string" || !parsed.refreshToken) {
+              // Bad or empty stored session: clear it so it stops
+              // failing the same way on every visit.
+              clearStoredSession();
+              return null;
+            }
+            return parsed;
+          } catch (e) { clearStoredSession(); return null; }
         }
         function clearStoredSession() {
           try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
@@ -1731,7 +1863,16 @@
           authListeners.slice().forEach(function (cb) { try { cb(u); } catch (e) {} });
         }
         function parseJsonText(text) {
-          try { return text ? JSON.parse(text) : {}; } catch (e) { return {}; }
+          // Malformed JSON is an error, never an empty object: a 200
+          // with garbage in it (proxy / captive portal) used to be
+          // read as "{}" and could fabricate a signed-in session.
+          if (!text) return {};
+          try { return JSON.parse(text); }
+          catch (e) {
+            var err = new Error("The server answered with a response that isn't valid JSON — try again.");
+            err.isJsonError = true;
+            throw err;
+          }
         }
         // One HTTPS POST with two transports: fetch first, XMLHttpRequest
         // as fallback — if one is blocked in the webview, the other may
@@ -1757,7 +1898,13 @@
               xhr.open("POST", url, true);
               xhr.setRequestHeader("Content-Type", contentType);
               xhr.timeout = 12000;
-              xhr.onload = function () { resolve({ status: xhr.status, data: parseJsonText(xhr.responseText) }); };
+              xhr.onload = function () {
+                // parseJsonText throws on malformed JSON: catch it
+                // here, or the throw escapes the promise executor
+                // and the request hangs forever with no error.
+                try { resolve({ status: xhr.status, data: parseJsonText(xhr.responseText) }); }
+                catch (e) { reject(e); }
+              };
               xhr.onerror = function () { reject(new Error("XMLHttpRequest network error")); };
               xhr.ontimeout = function () { reject(new Error("XMLHttpRequest timeout")); };
               xhr.send(payload);
@@ -1799,9 +1946,24 @@
           return postJson(IDTK_BASE + path + "?key=" + API_KEY, body).then(function (r) {
             if (r.status >= 200 && r.status < 300) return r.data;
             throw restError(r.status, (r.data && r.data.error && r.data.error.message) || "");
-          }, function () { throw networkError(); });
+          }, function (err) {
+            // A malformed-JSON answer is not a network failure — say
+            // so honestly instead of blaming the connection.
+            if (err && err.isJsonError) throw err;
+            throw networkError();
+          });
         }
         function establishSession(data) {
+          // A session is only real if Firebase returned all three
+          // pieces; a 200 with an empty or garbage body must never
+          // count as signed in.
+          if (!data || typeof data.idToken !== "string" || !data.idToken
+            || typeof data.refreshToken !== "string" || !data.refreshToken
+            || typeof data.localId !== "string" || !data.localId) {
+            var bad = new Error("Firebase returned an incomplete sign-in response — try again.");
+            bad.code = "auth/internal-error";
+            throw bad;
+          }
           session = {
             idToken: data.idToken || "",
             refreshToken: data.refreshToken || "",
@@ -2143,14 +2305,13 @@
           statusWrap.classList.add("signed-in");
           avatarEl.textContent = (signedIn.name || signedIn.email || "?").trim().charAt(0).toUpperCase() || "?";
           statusText.textContent = signedIn.name ? ("Signed in as " + signedIn.name) : "Signed in";
-          statusEmail.textContent = signedIn.email;
+          statusEmail.textContent = "";
           openBtn.textContent = "Account";
           signOutBtn.hidden = false;
           bannerEl.innerHTML = "";
           var strong = document.createElement("strong");
-          strong.textContent = "You\u2019re signed in as " + signedIn.email + ". ";
+          strong.textContent = "Signed in as " + (signedIn.name || signedIn.email) + ".";
           bannerEl.appendChild(strong);
-          bannerEl.appendChild(document.createTextNode("Your account is saved with Firebase. You stay signed in on this device, and you can sign in from any other device too. Use the same email when you start a trial or pay, so the Pro or Team access goes to this account."));
           bannerEl.classList.add("show");
           // Pre-fill the trial / payment form so the account matches the purchase
           var buyerEmail = document.getElementById("buyerEmail");
@@ -2191,10 +2352,23 @@
 
         // Generic HTTP with the same two-transport pattern as the auth
         // calls: fetch first, XMLHttpRequest as fallback.
-        function httpRequest(method, url, headers, bodyText) {
+        /* Every HTTP call here carries a timeout (default 25s) and a
+           second transport as fallback, so a hung request fails
+           honestly instead of hanging the page. */
+        function httpRequest(method, url, headers, bodyText, timeoutMs) {
+          var timeout = (typeof timeoutMs === "number" && timeoutMs > 0) ? timeoutMs : 25000;
           function viaFetch() {
-            return fetch(url, { method: method, headers: headers || {}, body: bodyText || null }).then(function (res) {
+            var controller = ("AbortController" in window) ? new AbortController() : null;
+            var timer = controller ? setTimeout(function () { controller.abort(); }, timeout) : null;
+            return fetch(url, { method: method, headers: headers || {}, body: bodyText || null, signal: controller ? controller.signal : undefined }).then(function (res) {
+              if (timer) clearTimeout(timer);
               return res.text().then(function (text) { return { status: res.status, data: parseJsonText(text) }; });
+            }, function (e) {
+              if (timer) clearTimeout(timer);
+              // An abort is a timeout; anything else is a network
+              // failure — don't call a dead connection a timeout.
+              if (e && (e.name === "AbortError" || /abort|timeout/i.test(e.message || ""))) throw new Error("request timed out after " + (timeout / 1000) + "s");
+              throw new Error("network error");
             });
           }
           function viaXhr() {
@@ -2202,8 +2376,13 @@
               var xhr = new XMLHttpRequest();
               xhr.open(method, url, true);
               Object.keys(headers || {}).forEach(function (k) { xhr.setRequestHeader(k, headers[k]); });
-              xhr.timeout = 25000;
-              xhr.onload = function () { resolve({ status: xhr.status, data: parseJsonText(xhr.responseText) }); };
+              xhr.timeout = timeout;
+              xhr.onload = function () {
+                // As above: a throw here escapes the promise
+                // executor and hangs the request — catch and reject.
+                try { resolve({ status: xhr.status, data: parseJsonText(xhr.responseText) }); }
+                catch (e) { reject(e); }
+              };
               xhr.onerror = function () { reject(new Error("network error")); };
               xhr.ontimeout = function () { reject(new Error("request timed out")); };
               xhr.send(bodyText || null);
@@ -2213,11 +2392,33 @@
           return first.catch(function () { return viaXhr(); });
         }
         function rpcCall(url, method, params) {
-          return httpRequest("POST", url, { "Content-Type": "application/json" }, JSON.stringify({ jsonrpc: "2.0", id: 1, method: method, params: params })).then(function (r) {
+          return httpRequest("POST", url, { "Content-Type": "application/json" }, JSON.stringify({ jsonrpc: "2.0", id: 1, method: method, params: params }), 15000).then(function (r) {
             if (r.status < 200 || r.status >= 300) throw new Error("HTTP " + r.status);
             if (r.data && r.data.error) throw new Error("RPC error: " + (r.data.error.message || "unknown"));
             return r.data ? r.data.result : null;
           });
+        }
+        /* One RPC endpoint per chain is fragile: try each endpoint in
+           turn, twice each, 15s per try, and report which one failed
+           and how — so "couldn't reach the network" is only ever said
+           when the network really could not be reached, never as a
+           catch-all for a bad hash or a short payment. */
+        function rpcCallWithFallback(urls, method, params) {
+          var attempts = 0, lastErr = null;
+          function tryOne(list, attempt) {
+            if (!list.length) {
+              var e = lastErr || new Error("all RPC endpoints failed");
+              e.attempts = attempts;
+              throw e;
+            }
+            attempts++;
+            return rpcCall(list[0], method, params).catch(function (err) {
+              lastErr = err;
+              if (attempt < 2) return tryOne(list, attempt + 1);
+              return tryOne(list.slice(1), 1);
+            });
+          }
+          return Promise.resolve().then(function () { return tryOne(urls.slice(), 1); });
         }
 
         /* ----- Firestore value conversion ----- */
@@ -2283,48 +2484,108 @@
         }
 
         /* ----- Access state ----- */
+        /* Founding is a flag, never part of the plan name: an old
+           document that stored "Pro (Founding $5/mo)" reads back as
+           plan "Pro" with founding true, so that account keeps $5/mo. */
+        function normalisePlan(doc) {
+          var plan = (doc && typeof doc.plan === "string") ? doc.plan : "Pro";
+          var founding = !!(doc && doc.founding) || plan.indexOf("Founding") !== -1;
+          if (founding) plan = "Pro";
+          return { plan: plan, founding: founding };
+        }
         function computeAccess(doc) {
           if (!doc) return { kind: "none" };
           var now = Date.now();
+          var np = normalisePlan(doc);
           if (doc.paidUntil instanceof Date && doc.paidUntil.getTime() > now) {
-            return { kind: "paid", plan: doc.plan || "Pro", until: doc.paidUntil, daysLeft: Math.max(1, Math.ceil((doc.paidUntil.getTime() - now) / 86400000)) };
+            return { kind: "paid", plan: np.plan, founding: np.founding, until: doc.paidUntil, daysLeft: Math.max(1, Math.ceil((doc.paidUntil.getTime() - now) / 86400000)) };
           }
           if (doc.trialStart instanceof Date && doc.trialEnd instanceof Date && doc.trialEnd.getTime() > now) {
-            return { kind: "trial", plan: doc.plan || "Pro", until: doc.trialEnd, daysLeft: Math.max(1, Math.ceil((doc.trialEnd.getTime() - now) / 86400000)) };
+            return { kind: "trial", plan: np.plan, founding: np.founding, until: doc.trialEnd, daysLeft: Math.max(1, Math.ceil((doc.trialEnd.getTime() - now) / 86400000)) };
           }
-          if (doc.trialUsed || doc.trialStart) return { kind: "trial-used", plan: doc.plan || "" };
-          return { kind: "none" };
+          if (doc.trialUsed || doc.trialStart) return { kind: "trial-used", plan: np.plan, founding: np.founding };
+          return { kind: "none", founding: np.founding };
+        }
+        /* ----- Admin full access -----
+           The owner signs in with the same email as everyone else —
+           but this account never sits in trial mode: no trial badge,
+           no trial popup, no payment prompts, and the whole board
+           open. The email check is only UI: the real gate for the
+           Admin user list is the Firestore rules (see the Admin
+           note below). */
+        function isOwnerSignedIn() {
+          if (!signedIn || !signedIn.email) return false;
+          if (window.TLR && window.TLR.isOwnerEmail) return window.TLR.isOwnerEmail(signedIn.email);
+          return String(signedIn.email).trim().toLowerCase() === "brightikpeme773@gmail.com";
         }
         function renderPlanStatus(access) {
           var el = document.getElementById("planStatus");
           if (!el) return;
           if (!signedIn || !access || access.kind === "signed-out") { el.hidden = true; el.textContent = ""; return; }
+          if (access.kind === "admin") { el.hidden = true; el.textContent = ""; return; }
           el.hidden = false;
-          if (access.kind === "paid") el.textContent = access.plan + " · active · " + access.daysLeft + (access.daysLeft === 1 ? " day" : " days") + " left";
-          else if (access.kind === "trial") el.textContent = access.plan + " trial · " + access.daysLeft + (access.daysLeft === 1 ? " day" : " days") + " left";
+          if (access.kind === "paid") el.textContent = access.plan + (access.founding ? " (founding $5/mo)" : "") + " · active · " + access.daysLeft + (access.daysLeft === 1 ? " day" : " days") + " left";
+          else if (access.kind === "trial") el.textContent = access.plan + (access.founding ? " (founding $5/mo)" : "") + " trial · " + access.daysLeft + (access.daysLeft === 1 ? " day" : " days") + " left";
           else if (access.kind === "trial-used") el.textContent = "Trial used · free preview";
           else if (access.kind === "error") el.textContent = "Plan status unavailable";
           else if (access.kind === "loading") el.textContent = "Checking your plan\u2026";
           else el.textContent = "Scout · free preview";
         }
         function publishAccess(access) {
+          // The owner never sits in trial mode: full access, no
+          // trial badge, no trial popup, no payment prompts.
+          if (isOwnerSignedIn() && access && access.kind !== "signed-out") access = { kind: "admin" };
           currentAccess = access;
           window.__tlrAccess = access;
           renderPlanStatus(access);
           (window.__tlrAccessListeners || []).slice().forEach(function (cb) { try { cb(access); } catch (e) {} });
           maybeShowTrialPopup();
+          scheduleAccessExpiryCheck(access);
+        }
+        // A trial or paid period can run out while the page sits
+        // open: re-check access when it does (and every minute as a
+        // safety net), so the full board re-locks instead of staying
+        // open past expiry.
+        var accessExpiryTimer = null;
+        var accessWatchStarted = false;
+        function scheduleAccessExpiryCheck(access) {
+          if (accessExpiryTimer) { clearTimeout(accessExpiryTimer); accessExpiryTimer = null; }
+          if (access && access.until instanceof Date) {
+            var ms = access.until.getTime() - Date.now();
+            // Chrome timers overflow past 2^31-1 ms (~24.85 days):
+            // a 30-day timeout fires in ~1 ms and re-schedules
+            // itself forever. Cap at 24h — the 60-second watcher
+            // below catches the actual expiry promptly anyway.
+            if (ms > 0) accessExpiryTimer = setTimeout(function () { loadAccess(); }, Math.min(ms, 86400000) + 1000);
+            else loadAccess();
+          }
+          if (!accessWatchStarted) {
+            accessWatchStarted = true;
+            setInterval(function () {
+              if (currentAccess && currentAccess.until instanceof Date && currentAccess.until.getTime() <= Date.now()) loadAccess();
+            }, 60000);
+          }
         }
         var accessLoadSeq = 0;
+        var accessRetryTimer = null;
         function loadAccess() {
           if (!session || !session.uid) { publishAccess({ kind: "signed-out" }); return Promise.resolve(); }
           var seq = ++accessLoadSeq;
           publishAccess({ kind: "loading" });
           return fsGetWireDoc(session.uid).then(function (wire) {
             if (seq !== accessLoadSeq) return;
+            if (accessRetryTimer) { clearTimeout(accessRetryTimer); accessRetryTimer = null; }
             publishAccess(computeAccess(wire.js));
           }).catch(function (err) {
             if (seq !== accessLoadSeq) return;
             publishAccess({ kind: "error", message: err && err.message ? err.message : String(err) });
+            // A transient Firestore failure used to lock even a paid
+            // user to the free preview until reload: retry once after
+            // a short pause, if the account is still signed in.
+            if (!accessRetryTimer) accessRetryTimer = setTimeout(function () {
+              accessRetryTimer = null;
+              if (session && session.uid && seq === accessLoadSeq) loadAccess();
+            }, 5000);
           });
         }
 
@@ -2333,17 +2594,27 @@
            transform on the commit), never by the device clock; trialEnd is
            then set to that server start + 7 days. One trial per account:
            a document that already records a trial refuses another. */
-        function startTrial(planLabel) {
+        var startTrialInFlight = null;
+        function startTrial(planLabel, foundingArg) {
           if (!session || !session.uid) return Promise.reject(new Error("You are not signed in."));
+          if (startTrialInFlight) return startTrialInFlight;
           var uid = session.uid;
-          return fsGetWireDoc(uid).then(function (wire) {
+          startTrialInFlight = fsGetWireDoc(uid).then(function (wire) {
             if (wire.js.trialUsed || wire.js.trialStart) {
               var used = new Error("This account has already used its free trial.");
               used.code = "trial-used";
               throw used;
             }
             var fields = wire.fields;
-            fields.plan = { stringValue: planLabel };
+            // Founding is a flag that must survive the label strip:
+            // the modal passes "Pro" for a founding member, so take
+            // it from the caller's flag and from the stored document —
+            // never re-derive it from the plan string alone.
+            var foundingTrial = foundingArg === true
+              || !!(planLabel && planLabel.indexOf("Founding") !== -1)
+              || !!wire.js.founding;
+            fields.plan = { stringValue: foundingTrial ? "Pro" : planLabel };
+            fields.founding = { booleanValue: foundingTrial };
             fields.accessSource = { stringValue: "trial" };
             fields.trialUsed = { booleanValue: true };
             if (session.email) fields.email = { stringValue: session.email };
@@ -2361,6 +2632,10 @@
               });
             });
           });
+          var p = startTrialInFlight;
+          p.then(function () { if (startTrialInFlight === p) startTrialInFlight = null; },
+            function () { if (startTrialInFlight === p) startTrialInFlight = null; });
+          return p;
         }
 
         /* ----- On-chain payment verification -----
@@ -2371,20 +2646,33 @@
            checked by scanning the receipt's logs for an ERC-20 Transfer
            of the chain's USDC contract to the wallet. Nothing activates
            unless the check passes. */
-        var SOL_RPC_URL = "https://api.mainnet-beta.solana.com";
+        var SOL_RPC_URLS = ["https://api.mainnet-beta.solana.com", "https://solana.publicnode.com", "https://rpc.ankr.com/solana"];
         var SOL_WALLET_ADDR = "3aJPe23f3hW6izFJS9FJRZiGDdu2qZwASoqiQaADqQha";
         var USDC_MINT_ADDR = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
         var EVM_WALLET_ADDR = "0xc1b729447eb1580b1af9b77d14d01198b3e1ffa3";
         var EVM_VERIFY = {
-          ethereum: { rpc: "https://eth.llamarpc.com", usdc: "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48" },
-          base: { rpc: "https://base.llamarpc.com", usdc: "0x833589fCD6eDb6E08f4c7C32D4f71b54bd029029" },
-          arbitrum: { rpc: "https://arbitrum.llamarpc.com", usdc: "0xaf88d065e77c8cC2239327C5EDb3A432268e5831" },
-          polygon: { rpc: "https://polygon.llamarpc.com", usdc: "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359" }
+          ethereum: { rpcs: ["https://eth.llamarpc.com", "https://ethereum.publicnode.com"], usdc: "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48" },
+          base: { rpcs: ["https://base.llamarpc.com", "https://base.publicnode.com"], usdc: "0x833589fCD6eDb6E08f4c7C32D4f71b54bd029029" },
+          arbitrum: { rpcs: ["https://arbitrum.llamarpc.com", "https://arbitrum.publicnode.com"], usdc: "0xaf88d065e77c8cC2239327C5EDb3A432268e5831" },
+          polygon: { rpcs: ["https://polygon.llamarpc.com", "https://polygon.publicnode.com"], usdc: "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359" }
         };
         var TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
         function roundUsdc(v) { return Math.round(v * 1e6) / 1e6; }
+        /* Hash-format check, run before any network call: a mistyped
+           hash is a typing mistake, not a network failure, and it is
+           caught here with a plain message. Solana signatures are
+           87–88 base58 characters; EVM hashes are 0x + 64 hex. */
+        function validateTxHash(network, hash) {
+          var h = String(hash || "").trim();
+          if (network === "solana") {
+            if (/^[1-9A-HJ-NP-Za-km-z]{87,88}$/.test(h)) return { ok: true };
+            return { ok: false, reason: "bad-hash", message: "That doesn\u2019t look like a Solana transaction signature — it should be 87 or 88 letters and numbers, with no 0, O, I or l. Check it and try again." };
+          }
+          if (/^0x[0-9a-fA-F]{64}$/.test(h)) return { ok: true };
+          return { ok: false, reason: "bad-hash", message: "That doesn\u2019t look like a transaction hash — it should start with 0x and be 64 hex characters long. Check it and try again." };
+        }
         function verifySolanaPayment(signature, minAmount) {
-          return rpcCall(SOL_RPC_URL, "getTransaction", [signature, { encoding: "jsonParsed", maxSupportedTransactionVersion: 0 }]).then(function (tx) {
+          return rpcCallWithFallback(SOL_RPC_URLS, "getTransaction", [signature, { encoding: "jsonParsed", maxSupportedTransactionVersion: 0 }]).then(function (tx) {
             if (!tx) return { ok: false, reason: "not-found" };
             if (tx.meta && tx.meta.err) return { ok: false, reason: "failed-tx" };
             var meta = tx.meta || {};
@@ -2405,13 +2693,15 @@
             if (anyUsdc) return { ok: false, reason: "wrong-recipient" };
             return { ok: false, reason: "wrong-token" };
           }).catch(function (err) {
-            return { ok: false, reason: "unreachable", detail: err && err.message ? err.message : String(err) };
+            var msg = err && err.message ? err.message : String(err);
+            var timedOut = /timed out|timeout|abort/i.test(msg);
+            return { ok: false, reason: "unreachable", detail: (timedOut ? "the Solana network did not answer in time (tried " + (err.attempts || 1) + " request" + ((err.attempts || 1) === 1 ? "" : "s") + " across the fallback endpoints)" : msg) };
           });
         }
         function verifyEvmPayment(chainKey, txHash, minAmount) {
           var chain = EVM_VERIFY[chainKey];
           if (!chain) return Promise.resolve({ ok: false, reason: "unreachable", detail: "unknown network" });
-          return rpcCall(chain.rpc, "eth_getTransactionReceipt", [txHash]).then(function (receipt) {
+          return rpcCallWithFallback(chain.rpcs, "eth_getTransactionReceipt", [txHash]).then(function (receipt) {
             if (!receipt) return { ok: false, reason: "not-found" };
             if (receipt.status === "0x0") return { ok: false, reason: "failed-tx" };
             var wantTo = "0x" + "000000000000000000000000" + EVM_WALLET_ADDR.slice(2).toLowerCase();
@@ -2431,57 +2721,131 @@
             if (otherTokenToWallet > 0) return { ok: false, reason: "wrong-token" };
             return { ok: false, reason: "no-transfer" };
           }).catch(function (err) {
-            return { ok: false, reason: "unreachable", detail: err && err.message ? err.message : String(err) };
+            var msg = err && err.message ? err.message : String(err);
+            var timedOut = /timed out|timeout|abort/i.test(msg);
+            return { ok: false, reason: "unreachable", detail: (timedOut ? "the " + chainKey + " network did not answer in time (tried " + (err.attempts || 1) + " request" + ((err.attempts || 1) === 1 ? "" : "s") + " across the fallback endpoints)" : msg) };
           });
+        }
+        /* ----- Cross-account used-hash check (best effort) -----
+           The per-account check below stops one account reusing its own
+           payment, but the Firestore rules on this page only let a user
+           read and write their OWN users/{uid} document — so a shared
+           used-hashes record cannot be enforced from the static page.
+           This is the strongest check the page can do: a shared
+           usedHashes/{txHash} document, written best-effort after a
+           successful activation and read before writing a plan. If the
+           rules block the read or the write (the expected case under
+           the current rules), the check reports "unknown" and the
+           activation goes ahead on the per-account check alone — the
+           residual risk is real and is flagged in the build report:
+           properly closing it needs a Firestore rules change or a
+           server-side check, which the static page cannot do itself. */
+        var USED_HASHES_PATH = "https://firestore.googleapis.com/v1/projects/" + firebaseConfig.projectId + "/databases/(default)/documents/usedHashes";
+        function checkUsedHash(txHash) {
+          return fsAuthHeaders().then(function (h) {
+            return httpRequest("GET", USED_HASHES_PATH + "/" + encodeURIComponent(txHash), h, null, 10000);
+          }).then(function (r) {
+            if (r.status === 200) return { used: true };
+            if (r.status === 404) return { used: false };
+            return { used: false, unknown: true };
+          }).catch(function () { return { used: false, unknown: true }; });
+        }
+        function recordUsedHash(txHash, network, plan, amount) {
+          return fsAuthHeaders().then(function (h) {
+            return httpRequest("POST", USED_HASHES_PATH + "?documentId=" + encodeURIComponent(txHash), h,
+              JSON.stringify({ fields: {
+                txHash: { stringValue: txHash },
+                network: { stringValue: network },
+                plan: { stringValue: plan },
+                amountUsdc: { doubleValue: amount },
+                usedByUid: { stringValue: session ? session.uid : "" }
+              } }), 10000);
+          }).catch(function () { /* best effort only — see the note above */ });
         }
         // Verify first; only a passing check writes anything. The payment
         // is recorded on the same users/{uid} document and paid-until is
         // set (+30 days monthly, +365 yearly, extending a still-running
         // paid period instead of cutting it short). A transaction hash
         // that already activated this account is refused.
+        // Verify first; only a passing check writes anything. The payment
+        // is recorded on the same users/{uid} document and paid-until is
+        // set (+30 days monthly, +365 yearly, extending a still-running
+        // paid period instead of cutting it short). A transaction hash
+        // that already activated this account — or, if the shared record
+        // can be read, any account — is refused. paidUntil comes from
+        // Firestore's own clock, never the device clock: the first
+        // commit stamps paymentVerifiedAt with REQUEST_TIME, the doc is
+        // re-read, and paidUntil is that server time (or the old
+        // paidUntil, if it runs later) plus the period.
+        var verifyInFlight = null;
         function verifyAndActivate(req) {
           if (!session || !session.uid) return Promise.reject(new Error("You are not signed in."));
+          if (verifyInFlight) return verifyInFlight;
           var uid = session.uid;
+          var fmt = validateTxHash(req.network, req.txHash);
+          if (!fmt.ok) return Promise.resolve({ ok: false, reason: "bad-hash" });
+          if (req.network === "evm") return Promise.resolve({ ok: false, reason: "unreachable", detail: "Other EVM has no automatic check — use the copy-to-seller fallback and the seller checks the transaction by hand." });
+          var np = normalisePlan({ plan: req.plan, founding: !!(req.founding || (req.plan && req.plan.indexOf("Founding") !== -1)) });
+          var planName = np.plan;
+          var founding = np.founding;
           var check = req.network === "solana"
             ? verifySolanaPayment(req.txHash, req.amount)
             : verifyEvmPayment(req.network, req.txHash, req.amount);
-          return check.then(function (res) {
+          verifyInFlight = check.then(function (res) {
             if (!res.ok) return res;
             return fsGetWireDoc(uid).then(function (wire) {
               var existing = Array.isArray(wire.js.payments) ? wire.js.payments : [];
               for (var i = 0; i < existing.length; i++) {
                 if (existing[i] && existing[i].txHash === req.txHash) return { ok: false, reason: "already-used" };
               }
-              var days = req.period === "year" ? 365 : 30;
-              var paidUntil = new Date(Date.now() + days * 86400000);
-              if (wire.js.paidUntil instanceof Date && wire.js.paidUntil.getTime() > Date.now()) {
-                paidUntil = new Date(wire.js.paidUntil.getTime() + days * 86400000);
-              }
-              var payment = { mapValue: { fields: {
-                txHash: { stringValue: req.txHash },
-                network: { stringValue: req.network },
-                plan: { stringValue: req.plan },
-                amountUsdc: { doubleValue: res.amount },
-                period: { stringValue: req.period },
-                verifiedAt: { timestampValue: new Date().toISOString() }
-              } } };
-              var fields = wire.fields;
-              var prevPayments = (fields.payments && fields.payments.arrayValue && fields.payments.arrayValue.values) || [];
-              fields.payments = { arrayValue: { values: prevPayments.concat([payment]) } };
-              fields.plan = { stringValue: req.plan };
-              fields.accessSource = { stringValue: "paid" };
-              fields.paidUntil = { timestampValue: paidUntil.toISOString() };
-              fields.lastPayment = payment;
-              if (session.email) fields.email = { stringValue: session.email };
-              return fsCommit(uid, fields, null).then(function () {
-                var merged = {}; Object.keys(wire.js).forEach(function (k) { merged[k] = wire.js[k]; });
-                merged.plan = req.plan;
-                merged.paidUntil = paidUntil;
-                publishAccess(computeAccess(merged));
-                return { ok: true, amount: res.amount, paidUntil: paidUntil };
+              if (wire.js.founding) founding = true;
+              return checkUsedHash(req.txHash).then(function (shared) {
+                if (shared.used) return { ok: false, reason: "already-used" };
+                // Step 1: stamp the server time on the document.
+                var fields1 = wire.fields;
+                return fsCommit(uid, fields1, [{ fieldPath: "paymentVerifiedAt", setToServerValue: "REQUEST_TIME" }]).then(function () {
+                  return fsGetWireDoc(uid);
+                }).then(function (after) {
+                  var serverNow = (after.js.paymentVerifiedAt instanceof Date) ? after.js.paymentVerifiedAt : new Date();
+                  var days = req.period === "year" ? 365 : 30;
+                  var paidUntil = new Date(serverNow.getTime() + days * 86400000);
+                  if (after.js.paidUntil instanceof Date && after.js.paidUntil.getTime() > serverNow.getTime()) {
+                    paidUntil = new Date(after.js.paidUntil.getTime() + days * 86400000);
+                  }
+                  var payment = { mapValue: { fields: {
+                    txHash: { stringValue: req.txHash },
+                    network: { stringValue: req.network },
+                    plan: { stringValue: planName },
+                    amountUsdc: { doubleValue: res.amount },
+                    period: { stringValue: req.period },
+                    verifiedAt: { timestampValue: serverNow.toISOString() }
+                  } } };
+                  var fields = after.fields;
+                  var prevPayments = (fields.payments && fields.payments.arrayValue && fields.payments.arrayValue.values) || [];
+                  fields.payments = { arrayValue: { values: prevPayments.concat([payment]) } };
+                  fields.plan = { stringValue: planName };
+                  fields.founding = { booleanValue: !!founding };
+                  fields.accessSource = { stringValue: "paid" };
+                  fields.paidUntil = { timestampValue: paidUntil.toISOString() };
+                  fields.lastPayment = payment;
+                  if (session.email) fields.email = { stringValue: session.email };
+                  return fsCommit(uid, fields, null).then(function () {
+                    recordUsedHash(req.txHash, req.network, planName, res.amount);
+                    var merged = {}; Object.keys(after.js).forEach(function (k) { merged[k] = after.js[k]; });
+                    merged.plan = planName;
+                    merged.founding = !!founding;
+                    merged.paidUntil = paidUntil;
+                    publishAccess(computeAccess(merged));
+                    return { ok: true, amount: res.amount, paidUntil: paidUntil };
+                  });
+                });
               });
             });
           });
+          var p = verifyInFlight;
+          p.then(function () { if (verifyInFlight === p) verifyInFlight = null; },
+            function () { if (verifyInFlight === p) verifyInFlight = null; });
+          return p;
         }
         /* ----- Personal watchlist -----
            The signed-in user's starred protocols, stored as an array of
@@ -2556,9 +2920,106 @@
             });
           });
         }
+        /* ----- Admin list (owner only) -----
+           Reads every users/{uid} document through Firestore's REST
+           list API, so the owner can see all accounts, their plans
+           and trials, their feedback and their payments in one place.
+           The section that shows this list only appears when the
+           signed-in email is the owner's — but that check is only
+           hiding the button: it is NOT security. Anyone can open the
+           page's code and call this function, so the real enforcement
+           is the Firestore rules. The current rules only let a user
+           read their OWN document, so this list call is blocked (403)
+           until the rules are changed in the Firebase Console
+           (Firestore > Rules) to the snippet below — paste it in
+           place of the current rules, then Publish:
+             rules_version = '2';
+             service cloud.firestore {
+               match /databases/{database}/documents {
+                 match /users/{uid} {
+                   allow read: if request.auth != null
+                     && (request.auth.uid == uid
+                         || request.auth.token.email == 'brightikpeme773@gmail.com');
+                   allow write: if request.auth != null && request.auth.uid == uid;
+                 }
+                 match /usedHashes/{hash} {
+                   allow read: if request.auth != null;
+                   allow create: if request.auth != null;
+                   allow update, delete: if false;
+                 }
+               }
+             }
+           The usedHashes part is what finally closes the
+           cross-account duplicate-payment hole: with it, any signed-in
+           user can read the shared used-hash records (to check a
+           payment was not already used by another account) and create
+           one after a verified payment, but nobody can change or
+           delete a record. Until the rules are published, this
+           function fails with code "admin-denied" and the Admin
+           section shows a plain message saying so. */
+        var OWNER_EMAIL = "brightikpeme773@gmail.com";
+        function adminDocToUser(doc) {
+          var js = fsDocToJs(doc);
+          var uid = String(doc.name || "").split("/").pop();
+          var email = (typeof js.email === "string") ? js.email : "";
+          // The owner's own row reads as full access, never as a trial.
+          var isOwnerDoc = window.TLR && window.TLR.isOwnerEmail ? window.TLR.isOwnerEmail(email) : String(email).trim().toLowerCase() === "brightikpeme773@gmail.com";
+          var access = isOwnerDoc ? { kind: "admin", plan: "Admin", founding: false } : computeAccess(js);
+          var fb = Array.isArray(js.feedback) ? js.feedback.slice() : [];
+          fb.sort(function (a, b) {
+            var ta = (a && a.timestamp instanceof Date) ? a.timestamp.getTime() : (a && a.createdAt instanceof Date) ? a.createdAt.getTime() : 0;
+            var tb = (b && b.timestamp instanceof Date) ? b.timestamp.getTime() : (b && b.createdAt instanceof Date) ? b.createdAt.getTime() : 0;
+            return tb - ta;
+          });
+          var pays = Array.isArray(js.payments) ? js.payments.slice() : [];
+          return {
+            uid: uid,
+            name: (typeof js.username === "string" && js.username) ? js.username : ((typeof js.name === "string" && js.name) ? js.name : ((typeof js.displayName === "string" && js.displayName) ? js.displayName : "")),
+            email: email,
+            plan: access.plan || (typeof js.plan === "string" ? js.plan : "Scout"),
+            founding: !!(access.founding || js.founding),
+            accessKind: access.kind,
+            daysLeft: (typeof access.daysLeft === "number") ? access.daysLeft : null,
+            until: (access.until instanceof Date) ? access.until.toISOString() : null,
+            trialUsed: !!js.trialUsed,
+            trialStart: (js.trialStart instanceof Date) ? js.trialStart.toISOString() : null,
+            trialEnd: (js.trialEnd instanceof Date) ? js.trialEnd.toISOString() : null,
+            paidUntil: (js.paidUntil instanceof Date) ? js.paidUntil.toISOString() : null,
+            accessSource: (typeof js.accessSource === "string") ? js.accessSource : "",
+            feedback: fb.map(function (f) {
+              var when = (f && f.timestamp instanceof Date) ? f.timestamp : ((f && f.createdAt instanceof Date) ? f.createdAt : null);
+              return { type: (f && typeof f.type === "string") ? f.type : "Feedback", message: (f && typeof f.message === "string") ? f.message : "", at: when ? when.toISOString() : null };
+            }),
+            payments: pays.map(function (p) {
+              var when = (p && p.verifiedAt instanceof Date) ? p.verifiedAt : null;
+              return { txHash: (p && typeof p.txHash === "string") ? p.txHash : "", network: (p && typeof p.network === "string") ? p.network : "", plan: (p && typeof p.plan === "string") ? p.plan : "", amountUsdc: (p && typeof p.amountUsdc === "number") ? p.amountUsdc : null, period: (p && typeof p.period === "string") ? p.period : "", verifiedAt: when ? when.toISOString() : null };
+            }),
+            watchlistCount: Array.isArray(js.watchlist) ? js.watchlist.length : 0
+          };
+        }
+        function loadAdminUsers() {
+          if (!session || !session.uid) return Promise.reject(new Error("You are not signed in."));
+          return fsAuthHeaders().then(function (h) {
+            return httpRequest("GET", FS_DOCS + "/users?pageSize=100", h, null);
+          }).then(function (r) {
+            if (r.status === 403 || (r.data && r.data.error && /PERMISSION_DENIED/i.test(r.data.error.message || ""))) {
+              var denied = new Error("Admin access isn't switched on yet — update the Firestore rules (see the note in the code).");
+              denied.code = "admin-denied";
+              throw denied;
+            }
+            if (r.status < 200 || r.status >= 300) throw fsError(r);
+            var docs = (r.data && r.data.documents) || [];
+            var users = docs.map(adminDocToUser);
+            users.sort(function (a, b) { return (a.email || "").localeCompare(b.email || ""); });
+            return { users: users, more: !!(r.data && r.data.nextPageToken) };
+          });
+        }
         window.TLR = {
+          isOwnerEmail: function (email) { return String(email || "").trim().toLowerCase() === OWNER_EMAIL; },
+          loadAdminUsers: loadAdminUsers,
           startTrial: startTrial,
           verifyAndActivate: verifyAndActivate,
+          validateTxHash: validateTxHash,
           submitFeedback: submitFeedback,
           sendFeedback: submitFeedback,
           refreshAccess: loadAccess,
@@ -2628,6 +3089,12 @@
           if (!session || !session.uid || !signedIn) { trialPopupPending = false; trialPopupReadyUid = ""; return; }
           var uid = session.uid;
           if (trialPopupDecided && trialPopupUid === uid) return;
+          // The username popup goes first: wait for it, then retry.
+          if (usernamePopupOpen || usernamePopupPending) {
+            trialPopupPending = true;
+            trialPopupReadyUid = uid;
+            return;
+          }
           var access = currentAccess;
           // Wait until the access state has actually loaded: "loading",
           // "signed-out" and "error" never trigger the popup, so a user
@@ -2654,6 +3121,7 @@
         }
         function retryTrialPopup() {
           if (!trialPopupPending || !trialPopupReadyUid) return;
+          if (usernamePopupOpen || usernamePopupPending) return;
           if (!session || session.uid !== trialPopupReadyUid || !currentAccess || currentAccess.kind !== "none") {
             trialPopupPending = false; trialPopupReadyUid = ""; return;
           }
@@ -2686,6 +3154,120 @@
         if (trialPopupEl) trialPopupEl.addEventListener("click", function (e) { if (e.target === trialPopupEl) closeTrialPopup(); });
         setInterval(retryTrialPopup, 800);
 
+        /* ----- Username popup -----
+           Shown once per sign-in, right after sign-in, and only to an
+           account with no username yet: no `username` / `name` on its
+           own users/{uid} document and no display name on the
+           account. The name is what the header, the account panel
+           and the Admin user list show, so saving it writes it in
+           both places — the Firestore document (username + name, so
+           the Admin list sees it) and the account's display name
+           (so it survives the next sign-in). Closing it without
+           saving asks again on the next sign-in, never again in the
+           same session. Accounts that already have a name —
+           including the owner's — are never asked. If the account
+           has a name but the document doesn't carry it yet, the
+           document is filled in quietly instead. */
+        var usernamePopupEl = document.getElementById("usernamePopupBackdrop");
+        var usernamePopupInput = document.getElementById("usernameInput");
+        var usernamePopupSaveBtn = document.getElementById("usernamePopupSave");
+        var usernamePopupStatusEl = document.getElementById("usernamePopupStatus");
+        var usernamePopupOpen = false;
+        var usernamePopupPending = false;
+        var usernamePopupAskedUid = "";
+        function usernamePopupBlocked() {
+          if (trialPopupBlockedByModal()) return true;
+          if (trialPopupOpen) return true;
+          if (usernamePopupOpen) return true;
+          return false;
+        }
+        function openUsernamePopup() {
+          if (!usernamePopupEl || usernamePopupOpen) return;
+          usernamePopupOpen = true;
+          usernamePopupEl.classList.add("open");
+          document.body.style.overflow = "hidden";
+          if (usernamePopupInput) usernamePopupInput.focus();
+        }
+        function closeUsernamePopup() {
+          if (!usernamePopupEl || !usernamePopupOpen) return;
+          usernamePopupOpen = false;
+          usernamePopupEl.classList.remove("open");
+          if (document.body.style.overflow === "hidden") document.body.style.overflow = "";
+        }
+        function maybeShowUsernamePopup() {
+          if (!usernamePopupEl) return;
+          if (!session || !session.uid || !signedIn) return;
+          var uid = session.uid;
+          if (usernamePopupAskedUid === uid) return;
+          if (usernamePopupOpen || usernamePopupPending) return;
+          fsGetWireDoc(uid).then(function (wire) {
+            if (!session || session.uid !== uid || !signedIn) return;
+            var doc = wire.js || {};
+            var name = (typeof doc.username === "string" && doc.username.trim()) ? doc.username.trim()
+              : (typeof doc.name === "string" && doc.name.trim()) ? doc.name.trim()
+              : (typeof doc.displayName === "string" && doc.displayName.trim()) ? doc.displayName.trim()
+              : (signedIn.name || "").trim();
+            if (name) {
+              // Has a name, but the document doesn't carry it yet —
+              // fill it in quietly so the Admin list shows it.
+              if (!doc.username && !doc.name) {
+                fsPatchFields(uid, { username: { stringValue: name }, name: { stringValue: name } }, ["username", "name"]).catch(function () {});
+              }
+              usernamePopupAskedUid = uid;
+              return;
+            }
+            if (usernamePopupBlocked()) { usernamePopupPending = true; return; }
+            usernamePopupAskedUid = uid;
+            openUsernamePopup();
+          }).catch(function () {
+            // Couldn't confirm the account has no name — stay quiet
+            // rather than asking the wrong account, and let the next
+            // sign-in retry the decision.
+          });
+        }
+        function retryUsernamePopup() {
+          if (!usernamePopupPending) return;
+          if (!session || !session.uid || !signedIn) { usernamePopupPending = false; return; }
+          if (usernamePopupBlocked()) return;
+          usernamePopupPending = false;
+          usernamePopupAskedUid = session.uid;
+          openUsernamePopup();
+        }
+        setInterval(retryUsernamePopup, 800);
+        if (usernamePopupSaveBtn) usernamePopupSaveBtn.addEventListener("click", function () {
+          var name = (usernamePopupInput && usernamePopupInput.value ? usernamePopupInput.value : "").trim();
+          if (name.length < 2) {
+            if (usernamePopupStatusEl) { usernamePopupStatusEl.textContent = "Pick a username with at least 2 characters."; usernamePopupStatusEl.className = "pay-status err"; }
+            if (usernamePopupInput) usernamePopupInput.focus();
+            return;
+          }
+          if (!session || !session.uid) { closeUsernamePopup(); return; }
+          var uid = session.uid;
+          usernamePopupSaveBtn.disabled = true;
+          if (usernamePopupStatusEl) { usernamePopupStatusEl.textContent = "Saving…"; usernamePopupStatusEl.className = "pay-status"; }
+          fsPatchFields(uid, { username: { stringValue: name }, name: { stringValue: name } }, ["username", "name"]).then(function () {
+            if (typeof updateDisplayName === "function") { try { updateDisplayName(name); } catch (e) {} }
+            signedIn.name = name;
+            window.__tlrUser = signedIn;
+            applySignedIn();
+            if (window.__tlrPanel && window.__tlrPanel.sync) window.__tlrPanel.sync();
+            usernamePopupSaveBtn.disabled = false;
+            closeUsernamePopup();
+          }).catch(function () {
+            usernamePopupSaveBtn.disabled = false;
+            if (usernamePopupStatusEl) {
+              usernamePopupStatusEl.textContent = "Couldn’t save that username — check your connection and try again.";
+              usernamePopupStatusEl.className = "pay-status err";
+            }
+          });
+        });
+        ["usernamePopupDismiss", "usernamePopupClose"].forEach(function (id) {
+          var b = document.getElementById(id);
+          if (b) b.addEventListener("click", function () { closeUsernamePopup(); });
+        });
+        if (usernamePopupEl) usernamePopupEl.addEventListener("click", function (e) { if (e.target === usernamePopupEl) closeUsernamePopup(); });
+        if (usernamePopupInput) usernamePopupInput.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); if (usernamePopupSaveBtn) usernamePopupSaveBtn.click(); } });
+
         // Keep the account bar in step with Firebase — this is also what
         // restores the session when the user comes back.
         if (auth) {
@@ -2696,13 +3278,17 @@
               applySignedIn();
               loadAccess();
               loadWatchlist();
+              maybeShowUsernamePopup();
             } else {
               clearSignedInUI();
               closeTrialPopup();
+              closeUsernamePopup();
               trialPopupPending = false;
               trialPopupReadyUid = "";
               trialPopupDecided = false;
               trialPopupUid = "";
+              usernamePopupPending = false;
+              usernamePopupAskedUid = "";
               publishAccess({ kind: "signed-out" });
               publishWatchlist([]);
             }
@@ -2757,33 +3343,44 @@
             <script>
       (function () {
         "use strict";
-        /* Full radar-5 board dataset: all 178 rows of the current board
-           edition, priced from the DefiLlama snapshot of 2026-11-30 with
-           the radar-5 model (log-log size baseline, slope 0.522,
-           intercept 6.965; shrunk category factors n/(n+12); growth,
-           maturity and chain multipliers). Row shape: [name, category,
-           implied value, interval low, interval high, launch-readiness
-           score, farm efficiency per $100, watchlist 1/0, slug]. Rows are
-           stored in implied-value order: the first ten are the free
-           preview, and rows 11-178 show their details only when the
-           signed-in account has an active trial or a paid plan —
-           everyone else reaches only the free top 10, with the rest
-           summarised in a locked row. The slug is the protocol's
-           DefiLlama slug and doubles as its watchlist id in Firestore. */
-        var DATA_AS_OF = "2026-11-30";
-var BOARD_TOP = [["Steakhouse Financial","Risk Curators",92655831,22771429,227714286,56,61770554,1,"steakhouse-financial"],["Gauntlet","Risk Curators",73837724,18146623,181466233,55,49225149,1,"gauntlet"],["Veda","Onchain Capital Allocator",48485649,23027549,197072985,59,32323766,1,"veda"],["USDD","CDP",34520682,11164536,111645364,48,34520682,1,"usdd"],["Upshift","Onchain Capital Allocator",31028505,14736534,126117320,61,31028505,1,"upshift"],["Hive Protocol","Chain",28549378,6978870,59156969,47,28549378,1,"hive-protocol"],["Nonce Capital","Risk Curators",26793720,6584921,65849205,27,26793720,1,"nonce-capital"],["Plume Vaults","RWA",25492668,7747414,68680705,60,25492668,1,"plume-vaults"],["OpenTrade","RWA",25181394,7652816,67842090,53,25181394,1,"opentrade"],["RockawayX","Risk Curators",24836897,6104005,61040047,43,24836897,1,"rockawayx"]];
-var BOARD_EXTRA = [["OnRe","RWA",24116632,6449814,64498139,41,24116632,1,"onre"],["Tydro","Lending",23510670,7895301,78953007,42,23510670,1,"tydro"],["K3 Capital","Risk Curators",22386173,5501706,55017060,49,22386173,1,"k3-capital"],["Symbiotic","Collateral Markets",21598322,6479497,64794966,44,21598322,1,"symbiotic"],["Hyperithm","Risk Curators",21332593,5242774,52427744,48,21332593,1,"hyperithm"],["Clearstar","Risk Curators",19234786,4727210,47272098,49,19234786,1,"clearstar"],["Bittensor dTAO","Dexs",18544996,4331599,43315992,31,18544996,1,"bittensor-dtao"],["Lofty","RWA",17574615,4700200,47002001,55,17574615,1,"lofty"],["R25","RWA",17453637,4667845,46678455,35,17453637,1,"r25"],["Theo Network thBill","RWA",16960711,4536016,45360161,67,33921422,0,"theo-network-thbill"],["Galaxy Curation","Risk Curators",16386270,4027148,40271484,32,16386270,1,"galaxy-curation"],["b14g","Restaking",16256447,6660832,64295379,46,16256447,1,"b14g"],["Lagoon","Onchain Capital Allocator",15195032,7216658,61761168,56,15195032,1,"lagoon"],["Axis","Basis Trading",14817877,3572836,32537235,28,29635754,1,"axis"],["Ember","RWA",14536813,3887763,38877626,52,29073626,1,"ember"],["Lightning Network","Payments",14198194,4423186,44231857,30,14198194,1,"lightning-network"],["Tori Finance","Basis Trading",13424123,3236779,29476816,27,26848246,1,"tori-finance"],["Curvance","Lending",12730571,4275152,42751519,39,12730571,1,"curvance"],["Gami Labs","Risk Curators",12630792,3104189,31041886,40,25261584,1,"gami-labs"],["Doppler Finance","CeDeFi",12509607,3903912,39039123,40,25019214,1,"doppler-finance"],["Armitage by Wintermute","Risk Curators",12367463,3039472,30394720,25,12367463,1,"armitage-by-wintermute"],["Saturn","Stablecoin Wrapper",12245887,3673766,36737661,29,12245887,1,"saturn"],["Aegis YUSD","Basis Trading",12048563,2905109,26456349,41,24097126,0,"aegis-yusd"],["Tulipa Capital","Risk Curators",11824387,2906004,29060037,47,23648774,1,"tulipa-capital"],["Valos","RWA",11660938,3118631,31186312,29,11660938,1,"valos"],["Manta CeDeFi","Basis Trading",11499928,2772824,25251651,46,22999856,0,"manta-cedefi"],["Arrakis Modular","Liquidity Manager",11212315,3363695,33636945,53,22424630,0,"arrakis-modular"],["Re7 Labs","Risk Curators",10958882,2693294,26932941,47,21917764,0,"re7-labs"],["Keyrock","Risk Curators",10937489,2688036,26880364,24,21874978,1,"keyrock"],["3Jane Lending","Uncollateralized Lending",10673904,3202171,32021712,27,21347808,0,"3jane-lending"],["UltraYield Curator","Risk Curators",9703925,2384871,23848713,43,19407850,0,"ultrayield-curator"],["Flux Finance","Lending",9582755,3218059,32180594,57,19165510,0,"flux-finance"],["Apex Omni","Derivatives",9152709,2163386,20639603,52,18305418,0,"apex-omni"],["Drakewell","Basis Trading",8643744,2084150,18980015,29,17287488,0,"drakewell"],["Liminal Basis","Basis Trading",8481889,2045124,18624612,33,16963778,0,"liminal-basis"],["Anemoy Capital","RWA",8091757,2164080,21640803,47,16183514,0,"anemoy-capital"],["Firelight","Insurance",7989715,2396914,23969145,27,15979430,1,"firelight"],["Project X","Dexs",7810377,1824288,18242885,40,15620754,0,"project-x"],["XRPL DEX","Dexs",7755474,1811465,18114647,48,15510948,0,"xrpl-dex"],["Vishwa","Anchor BTC",7596343,2278903,22789029,31,15192686,0,"vishwa"],["XION Finance","Chain",7516561,1837417,15575014,30,15033122,0,"xion-finance"],["Project 0","Lending",7323938,2459508,24595085,36,14647876,0,"project-0"],["Origami Finance","Leveraged Farming",7099440,2102864,21028635,45,14198880,0,"origami-finance"],["Mezo Earn","Governance Incentives",7078968,2123690,21236904,22,14157936,1,"mezo-earn"],["3F","Leveraged Farming",6997620,2072704,20727043,23,13995240,0,"3f"],["Current","Lending",6945493,2332420,23324199,33,13890986,0,"current"],["Decibel","Derivatives",6939924,1640359,15649714,25,13879848,0,"decibel"],["marginfi Lending","Lending",6910060,2320521,23205209,54,13820120,0,"marginfi-lending"],["Native Credit Pool","Lending",6876937,2309398,23093976,65,13753874,0,"native-credit-pool"],["infiniFi","Yield",6830476,2382166,21323881,44,13660952,1,"infinifi"],["Bitlayer YBTC Family","Anchor BTC",6687925,2006377,20063775,38,13375850,0,"bitlayer-ybtc-family"],["Chain Fusion","Decentralized BTC",6664763,1999429,19994289,47,13329526,0,"chain-fusion"],["Reti Pooling","Staking Pool",6664057,3911867,28166457,37,13328114,1,"reti-pooling"],["Exponent Yield Exchange","Yield",6478601,2259448,20225372,43,12957202,0,"exponent-yield-exchange"],["Steer Protocol","Liquidity Manager",6456894,1937068,19370682,59,12913788,0,"steer-protocol"],["Y10K Capital","Risk Curators",6347867,1560075,15600745,26,12695734,0,"y10k-capital"],["Templar Lending","Lending",6264887,2103860,21038604,52,12529774,0,"templar-lending"],["Agni Finance","Dexs",6221210,1453103,14531029,53,12442420,0,"agni-finance"],["August Digital","Risk Curators",6182803,1519508,15195078,22,12365606,0,"august-digital"],["BounceBit Prime","Basis Trading",6123110,1476384,13445183,33,12246220,0,"bouncebit-prime"],["vfat.io","Yield Aggregator",6113534,2080308,20803076,59,12227068,0,"vfat.io"],["Mystic Finance Lending","Lending",6102032,2049171,20491707,47,12204064,0,"mystic-finance-lending"],["Phoenix Perp","Derivatives",6032938,1425979,13604436,23,12065876,0,"phoenix-perp"],["Noon","Yield",6011506,2096546,18767161,50,12023012,0,"noon"],["9Summits","Risk Curators",6001899,1475048,14750482,39,12003798,0,"9summits"],["GMX Solana","Derivatives",5968193,1410676,13458434,25,11936386,0,"gmx-solana"],["D2 Finance","Onchain Capital Allocator",5962866,2831976,24236446,57,11925732,0,"d2-finance"],["Plasma One","Crypto Card Issuer",5901584,1770475,17704752,24,11803168,0,"plasma-one"],["Shift DeFi","Yield",5761275,2009276,17985971,26,11522550,0,"shift-defi"],["RISEx","Derivatives",5739202,1356550,12942054,23,11478404,0,"risex"],["CommunityV3","Dexs",5653705,1320549,13205494,26,11307410,0,"communityv3"],["Hakutora","Risk Curators",5645304,1387410,13874101,31,11290608,0,"hakutora"],["Gamma Research","Risk Curators",5578946,1371102,13711017,19,11157892,0,"gamma-research"],["Sygnum FIUSD Liquidity Fund","RWA",5516956,1676645,14863428,43,11033912,0,"sygnum-fiusd-liquidity-fund"],["Estate Protocol","RWA",5514139,1474715,14747155,42,11028278,0,"estate-protocol"],["FstSwap","Dexs",5510113,1287010,12870103,53,11020226,0,"fstswap"],["Hylo Protocol","Dual-Token Stablecoin",5504627,1833459,18334585,30,11009254,0,"hylo-protocol"],["Yuzu Money","Yield",5478852,1910780,17104282,38,10957704,1,"yuzu-money"],["Waterline","Risk Curators",5354638,1315975,13159750,19,10709276,0,"waterline"],["Makina","Onchain Capital Allocator",5342040,2537124,21713059,32,10684080,0,"makina"],["Goose","CeDeFi",5247050,1637463,16374634,44,10494100,0,"goose"],["Reya Perps","Derivatives",5123218,1210953,11552993,38,10246436,0,"reya-perps"],["Katana Pre-Launch","Farm",4981511,1494453,14944533,29,9963022,0,"katana-pre-launch"],["Plasma Saving Vaults","Onchain Capital Allocator",4863939,2310057,19769787,30,9727878,0,"plasma-saving-vaults"],["Felix Vaults","Onchain Capital Allocator",4859746,2308065,19752745,33,9719492,0,"felix-vaults"],["Binaryx Platform","RWA",4847574,1296448,12964476,48,9695148,0,"binaryx-platform"],["NEMO Trading","Risk Curators",4813065,1182876,11828761,17,9626130,0,"nemo-trading"],["Felix CDP","CDP",4774622,1544189,15441885,36,9549244,0,"felix-cdp"],["Neutral Trade","Onchain Capital Allocator",4766152,2263614,19372326,45,9532304,0,"neutral-trade"],["Fira","Lending",4711415,1582177,15821769,33,9422830,0,"fira"],["BisonFi","Dexs",4704637,1098873,10988733,27,9409274,0,"bisonfi"],["Flowdesk","Risk Curators",4635875,1139329,11393292,18,9271750,0,"flowdesk"],["Lulo","Yield Aggregator",4572140,1555803,15558035,41,9144280,0,"lulo"],["MEV Capital","Risk Curators",4552574,1118857,11188569,44,9105148,0,"mev-capital"],["Vesu","Lending",4537937,1523920,15239199,47,9075874,0,"vesu"],["Avant avETH","Onchain Capital Allocator",4479507,2127476,18207239,30,8959014,0,"avant-aveth"],["Stellar DEX","Dexs",4438251,1036653,10366529,38,8876502,0,"stellar-dex"],["SyncSwap","Dexs",4424111,1033350,10333502,60,8848222,0,"syncswap"],["Paimon","RWA",4418951,1181816,11818156,29,8837902,0,"paimon"],["Noble","Chain",4410775,1078210,9139536,20,8821550,1,"noble"],["Zoo Finance","Yield",4353365,1518260,13590654,54,8706730,0,"zoo-finance"],["Abstract","Chain",4339637,1060820,8992132,24,8679274,0,"abstract"],["MetalX Swap","Dexs",4309185,1006507,10065067,53,8618370,0,"metalx-swap"],["TAU Labs","Risk Curators",4215221,1035948,10359478,32,8430442,0,"tau-labs"],["Block Analitica","Risk Curators",4212340,1035240,10352398,38,8424680,0,"block-analitica"],["Katana DEX","Dexs",4057930,947820,9478204,51,8115860,0,"katana-dex"],["Predict Fun","Prediction Market",4028025,1208408,12084075,39,8056050,0,"predict-fun"],["Perena Vaults","Onchain Capital Allocator",4004539,1901897,16276702,27,8009078,0,"perena-vaults"],["Syntetika","Risk Curators",3945450,969648,9696479,17,7890900,0,"syntetika"],["Temple","Dexs",3890367,908682,9086824,33,7780734,0,"temple"],["Manifest Trade","Dexs",3867773,903405,9034050,42,7735546,0,"manifest-trade"],["Antarctic","Derivatives",3866942,914012,8720057,25,7733884,0,"antarctic"],["Tempo Stablecoin Dex","Dexs",3810028,889917,8899174,28,7620056,0,"tempo-stablecoin-dex"],["Hyperbeat Earn","Yield Aggregator",3791720,1290243,12902429,34,7583440,0,"hyperbeat-earn"],["Snuggle","Liquidity Manager",3706266,1111880,11118798,28,7412532,0,"snuggle"],["YieldFi","Yield Aggregator",3686732,1254518,12545177,51,7373464,0,"yieldfi"],["Flying Tulip ftUSD","Basis Trading",3663727,883385,8044846,29,7327454,0,"flying-tulip-ftusd"],["SharpByte Capital","Risk Curators",3633495,892981,8929807,22,7266990,0,"sharpbyte-capital"],["RIF ON CHAIN","Dual-Token Stablecoin",3581094,1192776,11927761,39,7162188,0,"rif-on-chain"],["TurboFlow Perps","Derivatives",3544973,837910,7994009,28,7089946,0,"turboflow-perps"],["UltraYield Vaults","Onchain Capital Allocator",3449531,1638304,14020837,28,6899062,0,"ultrayield-vaults"],["Agua","Onchain Capital Allocator",3426202,1627224,13926015,24,6852404,0,"agua"],["Set Protocol","Indexes",3392589,828689,8286889,24,6785178,0,"set-protocol"],["Byreal","Dexs",3376413,788637,7886369,36,6752826,0,"byreal"],["DeFindex","Yield Aggregator",3361435,1143826,11438259,26,6722870,0,"defindex"],["Defa By InvoiceMate","RWA",3338346,892816,8928158,33,6676692,0,"defa-by-invoicemate"],["alphagrowth","Risk Curators",3328759,818088,8180877,36,6657518,0,"alphagrowth"],["Exponent Risk Tranching","Yield",3310265,1154473,10334228,30,6620530,0,"exponent-risk-tranching"],["BIMA CDP","CDP",3262035,1054994,10549939,45,6524070,0,"bima-cdp"],["Adrastea Validator","Staking Pool",3229189,1895566,13648565,28,6458378,0,"adrastea-validator"],["Nucleus","Yield Aggregator",3148260,1071287,10712869,48,6296520,0,"nucleus"],["BEND","Lending",3127405,1050238,10502382,34,6254810,0,"bend"],["Tessera V","Dexs",3083502,720221,7202210,25,6167004,0,"tessera-v"],["Anthias Labs","Risk Curators",3080673,757117,7571172,19,6161346,0,"anthias-labs"],["BULK","Derivatives",3039745,718491,6854706,19,6079490,0,"bulk"],["Fluxion Network","Dexs",3011757,703463,7034633,31,6023514,0,"fluxion-network"],["Syntropia","Yield Aggregator",3005213,1022611,10226110,28,6010426,0,"syntropia"],["RockSolid Network","Yield",2899655,1011271,9052356,31,5799310,0,"rocksolid-network"],["Icarus CL","Dexs",2871951,670808,6708085,25,5743902,0,"icarus-cl"],["Monolith Market","CDP",2837750,917773,9177734,25,5675500,0,"monolith-market"],["T3tris Finance","Onchain Capital Allocator",2785227,1322803,11320731,24,5570454,0,"t3tris-finance"],["Vault Street","RWA",2777646,844148,7483355,23,5555292,0,"vault-street"],["GrowiHF","Yield",2758867,962170,8612833,40,5517734,0,"growihf"],["Valantis stHYPE Restaking","Restaking",2744720,1124607,10855559,17,5489440,0,"valantis-sthype-restaking"],["STRATO CDP","CDP",2743372,887250,8872500,22,5486744,0,"strato-cdp"],["Exponent Strategy Vaults","Onchain Capital Allocator",2736099,1299470,11121047,21,5472198,0,"exponent-strategy-vaults"],["Granite","Lending",2731575,917311,9173114,37,5463150,0,"granite"],["NUVA","Yield",2699562,941487,8427691,28,5399124,0,"nuva"],["SUBFROST","Decentralized BTC",2557468,767240,7672404,18,5114936,0,"subfrost"],["Stellar AMM","Dexs",2547447,595013,5950133,26,5094894,0,"stellar-amm"],["DAMM Capital","Risk Curators",2531726,622206,6222060,18,5063452,0,"damm-capital"],["Strata Markets","Yield",2486483,867175,7762485,30,4972966,0,"strata-markets"],["Boros","Interest Rate Derivatives",2471536,741461,7414608,25,4943072,0,"boros"],["BTCFi CDP","CDP",2442531,789953,7899533,47,4885062,0,"btcfi-cdp"],["Qearn","Staking Pool",2418416,1419634,10221733,31,4836832,0,"qearn"],["Swan DAO","CDP",2416194,781435,7814355,20,4832388,0,"swan-dao"],["Loopscale Curation","Risk Curators",2413837,593233,5932332,14,4827674,0,"loopscale-curation"],["Kava Mint","CDP",2379834,769676,7696761,25,4759668,0,"kava-mint"],["SuperEarn","Yield",2355807,821601,7354531,29,4711614,0,"superearn"],["Monarq","Risk Curators",2239088,550286,5502863,14,4478176,0,"monarq"],["StableHodl","Yield",2222933,775260,6939715,42,4445866,0,"stablehodl"],["Pangolins","Risk Curators",2053782,504745,5047448,13,4107564,0,"pangolins"],["Vena Finance","Lending",1966685,660448,6604478,25,3933370,0,"vena-finance"],["GoonFi","Dexs",1852190,432620,4326205,23,3704380,0,"goonfi"],["Aftermath afLP","Yield",1637901,571227,5113320,26,3275802,0,"aftermath-aflp"],["Mezzanine","Yield",1634728,570120,5103414,23,3269456,0,"mezzanine"],["HertzFlow","Derivatives",1015074,239929,2289019,5,2030148,0,"hertzflow"],["Bucket CDP","CDP",527584,170629,1706290,41,1055168,0,"bucket-cdp"]];
-var BOARD_TOTAL = 1506726482;
+        /* Full radar-6 board dataset: all 178 rows of the current board
+           edition, priced from the DefiLlama snapshot of 2026-11-14 with
+           the radar-6 model (log-log size baseline, slope 0.522,
+           intercept 6.965; shrunk category factors; NO growth, maturity
+           or chain multipliers — they made both held-out tests worse, so
+           radar-6 dropped them). Rows are ranked by EXPECTED value:
+           implied value times launch odds (the tokenisation rate of the
+           protocol's own age peers: 5.3% under 6 months, 14.4% at 6-12
+           months, 12.5% at 1-2 years, 16.7% at 2-3 years, 28.7% over 3
+           years, 32.2% when the listing date is unknown — that last
+           group is the most tokenised in the snapshot, which is a data
+           quirk, not a promise that a launch is near). Row shape:
+           [name, category, expected value, conformal P10 low, P10-P90
+           high, launch-readiness score, farm efficiency per $100,
+           watchlist 1/0, slug, implied value, launch odds, net value
+           per hour of farming, break-even airdrop %, minimum viable
+           capital, crowded 1/0, age in days, TVL]. Rows are stored in
+           expected-value order: the first ten are the free preview, and
+           rows 11-178 show their details only when the signed-in
+           account has an active trial or a paid plan — everyone else
+           reaches only the free top 10, with the rest summarised in a
+           locked row. The slug is the protocol's DefiLlama slug and
+           doubles as its watchlist id in Firestore. */
+        var DATA_AS_OF = "2026-11-14";
+var BOARD_TOP = [["Steakhouse Financial","Risk Curators",12991239,9986408,1090121670,56,69558609,1,"steakhouse-financial",104337914,0.124511,9743429,0,150,1,543,2753981495],["Gauntlet","Risk Curators",9711657,7465383,814925170,56,51998839,1,"gauntlet",77998259,0.124511,7283743,0,150,1,543,1577685462],["Veda","Onchain Capital Allocator",6674889,5131009,560103728,57,35739163,1,"veda",53608745,0.124511,5006167,0,150,1,632,1563415482],["Lightning Network","Payments",6514954,1935096,211236109,30,20217867,1,"lightning-network",20217867,0.322237,4886215,0,100,0,null,217862346],["Noble","Chain",5444698,1617204,176534890,28,33793076,1,"noble",16896538,0.322237,4083523,0,50,0,null,83040073],["USDD","CDP",5384530,4139106,451827031,48,28830231,1,"usdd",43245347,0.124511,4038397,0,150,0,611,1055793606],["Lofty","RWA",4992990,1663311,181567876,56,17378256,1,"lofty",17378256,0.287312,3744742,0,100,1,1563,101135900],["RockawayX","Risk Curators",4673207,3096092,337971095,43,32347948,1,"rockawayx",32347948,0.144467,2803924,0,100,1,233,292506628],["Hive Protocol","Chain",4462433,2551198,278490187,45,26654901,1,"hive-protocol",26654901,0.167415,3346825,0,100,0,925,198776765],["Symbiotic","Collateral Markets",4344643,2483857,271139137,43,25951316,1,"symbiotic",25951316,0.167415,3258482,0,100,0,886,253923299]];
+var BOARD_EXTRA = [["Plume Vaults","RWA",4277383,2445404,266941593,60,25549560,1,"plume-vaults",25549560,0.167415,3208037,0,100,1,749,211537977],["OnRe","RWA",3876634,2979981,325296344,42,31134820,1,"onre",31134820,0.124511,2907475,0,100,1,488,308882355],["Upshift","Onchain Capital Allocator",3676648,2826252,308515124,59,29528653,1,"upshift",29528653,0.124511,2757486,0,100,1,710,499083733],["R25","RWA",3567690,2363666,258018998,36,24695559,1,"r25",24695559,0.144467,2140614,0,100,1,199,198206607],["Hyperithm","Risk Curators",3484393,2678465,292382621,50,27984576,1,"hyperithm",27984576,0.124511,2613295,0,100,1,543,221638535],["OpenTrade","RWA",3409091,2620579,286063853,53,27379793,1,"opentrade",27379793,0.124511,2556818,0,100,1,708,241501527],["K3 Capital","Risk Curators",3368270,2589200,282638468,49,27051942,1,"k3-capital",27051942,0.124511,2526202,0,100,1,543,207711162],["Clearstar","Risk Curators",2956063,2272335,248049326,49,23741340,1,"clearstar",23741340,0.124511,2217047,0,100,1,543,161773491],["Saturn","Stablecoin Wrapper",2890431,1914968,209038927,31,20007570,1,"saturn",20007570,0.144467,1734259,0,100,0,219,154313682],["Plasma One","Crypto Card Issuer",2831439,841005,91804519,26,17573620,0,"plasma-one",8786810,0.322237,2123579,0,50,0,null,31926318],["b14g","Restaking",2581979,1984776,216659191,42,20736922,1,"b14g",20736922,0.124511,1936484,0,100,0,694,173941404],["Nonce Capital","Risk Curators",2315202,4155118,453574886,26,43412638,1,"nonce-capital",43412638,0.05333,1157601,0,100,1,45,513783671],["Flux Finance","Lending",2162040,720239,78621650,57,15050098,0,"flux-finance",7525049,0.287312,1621530,0,50,1,1368,43614505],["Ember","RWA",2036040,1565111,170848310,51,32704526,1,"ember",16352263,0.124511,1527030,0,50,1,423,90012351],["Manta CeDeFi","Basis Trading",1996481,1141399,124595750,46,23850660,0,"manta-cedefi",11925330,0.167415,1497361,0,50,0,905,26526263],["Curvance","Lending",1971530,1306178,142583096,39,13646938,1,"curvance",13646938,0.144467,1182918,0,100,1,352,136345059],["Lagoon","Onchain Capital Allocator",1971011,1515123,165391627,54,15829992,1,"lagoon",15829992,0.124511,1478258,0,100,1,691,151263522],["Doppler Finance","CeDeFi",1915649,1472566,160746052,37,30770708,1,"doppler-finance",15385354,0.124511,1436737,0,50,0,638,93316487],["Agni Finance","Dexs",1821192,606692,66226842,53,12677430,0,"agni-finance",6338715,0.287312,1365894,0,50,1,1212,15126696],["Bittensor dTAO","Dexs",1810431,3249200,354684393,31,33947614,1,"bittensor-dtao",33947614,0.05333,905216,0,100,1,56,376026255],["Abstract","Chain",1743556,517877,56531775,22,10821558,0,"abstract",5410779,0.322237,1307667,0,50,0,null,9383801],["marginfi Lending","Lending",1706103,568353,62041669,54,11876286,0,"marginfi-lending",5938143,0.287312,1279577,0,50,1,1361,27713022],["Aegis YUSD","Basis Trading",1702422,1308657,142853720,41,27345680,0,"aegis-yusd",13672840,0.124511,1276816,0,50,0,583,34465848],["Mezo Earn","Governance Incentives",1664480,1102751,120376893,20,23043068,1,"mezo-earn",11521534,0.144467,998688,0,50,0,186,53638061],["Tulipa Capital","Risk Curators",1640757,1261255,137679310,46,26355172,1,"tulipa-capital",13177586,0.124511,1230568,0,50,1,543,52404471],["Firelight","Insurance",1625722,1077073,117573874,24,22506502,1,"firelight",11253251,0.144467,975433,0,50,0,340,51272081],["Apex Omni","Derivatives",1625258,929169,101428582,53,19415900,0,"apex-omni",9707950,0.167415,1218943,0,50,1,870,26834758],["FstSwap","Dexs",1596207,531743,58045365,52,11111296,0,"fstswap",5555648,0.287312,1197155,0,50,1,1516,11751516],["Re7 Labs","Risk Curators",1548187,1190096,129911563,45,24868236,0,"re7-labs",12434118,0.124511,1161140,0,50,1,543,46889655],["Set Protocol","Indexes",1528590,454027,49561878,24,9487350,0,"set-protocol",4743675,0.322237,1146442,0,50,0,null,10110428],["Tydro","Lending",1528403,1174888,128251440,39,12275224,1,"tydro",12275224,0.124511,1146302,0,100,1,394,111314194],["Decibel","Derivatives",1467126,972000,106104090,25,20310906,0,"decibel",10155453,0.144467,880276,0,50,1,261,29253135],["Liminal Basis","Basis Trading",1459374,1121825,122459052,37,23441644,0,"liminal-basis",11720822,0.124511,1094530,0,50,0,476,25662087],["XRPL DEX","Dexs",1455734,832252,90849019,46,17390714,0,"xrpl-dex",8695357,0.167415,1091800,0,50,1,842,27708356],["UltraYield Curator","Risk Curators",1431545,1100433,120123884,41,22994636,0,"ultrayield-curator",11497318,0.124511,1073659,0,50,1,386,40359035],["Arrakis Modular","Liquidity Manager",1404785,803124,87669402,52,16782058,0,"arrakis-modular",8391029,0.167415,1053589,0,50,0,752,48488073],["Origami Finance","Leveraged Farming",1392993,796382,86933477,44,16641184,0,"origami-finance",8320592,0.167415,1044745,0,50,0,915,28834258],["Predict Fun","Prediction Market",1370962,783787,85558584,40,16377996,0,"predict-fun",8188998,0.167415,1028221,0,50,0,795,10662527],["Vishwa","Anchor BTC",1313521,1009708,110220295,30,21098848,0,"vishwa",10549424,0.124511,985141,0,50,0,418,45307916],["GMX Solana","Derivatives",1282749,849846,92769694,24,17758378,0,"gmx-solana",8879189,0.144467,769649,0,50,1,295,22620052],["Phoenix Perp","Derivatives",1279858,847932,92560661,23,17718364,0,"phoenix-perp",8859182,0.144467,767915,0,50,1,231,22522562],["Katana DEX","Dexs",1259824,419684,45812960,50,8769716,0,"katana-dex",4384858,0.287312,944868,0,50,1,1833,7469630],["Kava Mint","CDP",1253934,372448,40656636,25,7782670,0,"kava-mint",3891335,0.322237,940450,0,50,0,null,10497149],["RISEx","Derivatives",1250797,828678,90458932,22,17316042,0,"risex",8658021,0.144467,750478,0,50,1,192,21553525],["Steer Protocol","Liquidity Manager",1247854,415697,45377676,59,8686392,0,"steer-protocol",4343196,0.287312,935890,0,50,0,1264,13740727],["SyncSwap","Dexs",1241855,413698,45159512,60,8644630,0,"syncswap",4322315,0.287312,931391,0,50,1,1328,7266961],["MetalX Swap","Dexs",1235395,411546,44924599,52,8599662,0,"metalx-swap",4299831,0.287312,926546,0,50,1,1685,7194753],["Bucket CDP","CDP",1234470,411238,44890956,45,8593222,0,"bucket-cdp",4296611,0.287312,925852,0,50,0,1227,12689880],["infiniFi","Yield",1216628,935226,102089752,45,19542464,1,"infinifi",9771232,0.124511,912471,0,50,1,535,70716524],["Project X","Dexs",1211328,931152,101645075,38,19457342,0,"project-x",9728671,0.124511,908496,0,50,1,486,34354598],["Current","Lending",1163035,770534,84111851,32,16101056,0,"current",8050528,0.144467,697821,0,50,1,228,49631964],["Chain Fusion","Decentralized BTC",1155899,660834,72137021,46,13808782,0,"chain-fusion",6904391,0.167415,866924,0,50,0,1059,20121715],["Project 0","Lending",1153639,764309,83432334,34,15970980,0,"project-0",7985490,0.144467,692183,0,50,1,325,48867055],["Galaxy Curation","Risk Curators",1129462,2027057,221274644,32,21178677,1,"galaxy-curation",21178677,0.05333,564731,0,100,1,177,129994276],["Tori Finance","Basis Trading",1112521,1996654,217955808,28,41722048,1,"tori-finance",20861024,0.05333,556261,0,50,0,143,77392441],["Anemoy Capital","RWA",1104936,849368,92717464,40,17748380,0,"anemoy-capital",8874190,0.124511,828702,0,50,1,705,27927845],["Yuzu Money","Yield",1090492,838265,91505466,39,17516374,1,"yuzu-money",8758187,0.124511,817869,0,50,1,365,57346091],["Axis","Basis Trading",1056836,1896716,207046495,26,39633740,1,"axis",19816870,0.05333,528418,0,50,0,86,70145354],["XION Finance","Chain",1051803,808525,88258972,29,16894916,0,"xion-finance",8447458,0.124511,788852,0,50,0,491,22019898],["vfat.io","Yield Aggregator",1051232,600995,65604988,57,12558392,0,"vfat.io",6279196,0.167415,788424,0,50,0,914,28071625],["Sygnum FIUSD Liquidity Fund","RWA",1043325,596475,65111530,43,12463932,0,"sygnum-fiusd-liquidity-fund",6231966,0.167415,782494,0,50,1,780,14194453],["Estate Protocol","RWA",1033731,590990,64512766,43,12349314,0,"estate-protocol",6174657,0.167415,775298,0,50,1,766,13945568],["Reti Pooling","Staking Pool",1022261,785815,85780019,36,16420384,1,"reti-pooling",8210192,0.124511,766696,0,50,0,659,65254391],["Bitlayer YBTC Family","Anchor BTC",1005748,773122,84394427,37,16155148,0,"bitlayer-ybtc-family",8077574,0.124511,754311,0,50,0,723,27174703],["Armitage by Wintermute","Risk Curators",1002611,1799396,196423029,25,18800075,1,"armitage-by-wintermute",18800075,0.05333,501306,0,100,1,178,103480212],["D2 Finance","Onchain Capital Allocator",981720,561255,61266909,55,11727978,0,"d2-finance",5863989,0.167415,736290,0,50,1,862,22590871],["Lulo","Yield Aggregator",978215,559251,61048118,40,11686096,0,"lulo",5843048,0.167415,733661,0,50,0,819,24457058],["Tempo Stablecoin Dex","Dexs",974615,645702,70485193,30,13492582,0,"tempo-stablecoin-dex",6746291,0.144467,584769,0,50,1,226,17043713],["Makina","Onchain Capital Allocator",967299,743566,81168066,31,15537544,0,"makina",7768772,0.124511,725474,0,50,1,374,38711093],["Exponent Yield Exchange","Yield",962773,740087,80788261,42,15464840,0,"exponent-yield-exchange",7732420,0.124511,722080,0,50,1,649,45177163],["Reya Perps","Derivatives",960390,549061,59935751,37,11473162,0,"reya-perps",5736581,0.167415,720292,0,50,1,823,9800082],["BounceBit Prime","Basis Trading",957167,735778,80317882,33,15374798,0,"bouncebit-prime",7687399,0.124511,717875,0,50,0,369,11443356],["Valos","RWA",951337,1707375,186377954,29,17838639,1,"valos",17838639,0.05333,475669,0,100,1,113,106328133],["RIF ON CHAIN","Dual-Token Stablecoin",917596,524595,57265056,42,10961926,0,"rif-on-chain",5480963,0.167415,688197,0,50,0,1037,16676100],["Hylo Protocol","Dual-Token Stablecoin",913941,702549,76690663,27,14680460,0,"hylo-protocol",7340230,0.124511,685456,0,50,0,473,29173196],["Goose","CeDeFi",912625,521753,56954845,43,10902544,0,"goose",5451272,0.167415,684469,0,50,0,730,12798539],["Paimon","RWA",897163,594389,64883784,29,12420336,0,"paimon",6210168,0.144467,538298,0,50,1,270,14099539],["Keyrock","Risk Curators",893929,1604344,175131046,24,33524346,1,"keyrock",16762173,0.05333,446965,0,50,1,73,83070632],["Hakutora","Risk Curators",888554,683035,74560422,30,14272680,0,"hakutora",7136340,0.124511,666415,0,50,1,543,16194180],["9Summits","Risk Curators",884131,679634,74189226,38,14201624,0,"9summits",7100812,0.124511,663098,0,50,1,543,16040161],["Noon","Yield",883568,679201,74141990,51,14192582,0,"noon",7096291,0.124511,662676,0,50,1,649,38329220],["Felix Vaults","Onchain Capital Allocator",874407,672159,73373258,33,14045428,0,"felix-vaults",7022714,0.124511,655805,0,50,1,535,31906510],["Plasma Saving Vaults","Onchain Capital Allocator",872088,670377,73178675,29,14008180,0,"plasma-saving-vaults",7004090,0.124511,654066,0,50,1,414,31744697],["TAU Labs","Risk Curators",824169,546029,59604780,31,11409806,0,"tau-labs",5704903,0.144467,494501,0,50,1,332,10548591],["Binaryx Platform","RWA",822089,469993,51304676,48,9820964,0,"binaryx-platform",4910482,0.167415,616567,0,50,1,1017,8993770],["Native Credit Pool","Lending",818207,467774,51062408,64,9774588,0,"native-credit-pool",4887294,0.167415,613655,0,50,1,905,19086720],["Manifest Trade","Dexs",813081,464843,50742532,53,9713356,0,"manifest-trade",4856678,0.167415,609811,0,50,1,731,9084105],["Katana Pre-Launch","Farm",802404,616811,67331373,28,12888864,0,"katana-pre-launch",6444432,0.124511,601803,0,50,0,510,17633413],["Gami Labs","Risk Curators",774407,1389836,151715258,39,29041994,1,"gami-labs",14520997,0.05333,387204,0,50,1,169,63109489],["Mystic Finance Lending","Lending",773796,594820,64930842,47,12429344,0,"mystic-finance-lending",6214672,0.124511,580347,0,50,1,584,30236632],["Antarctic","Derivatives",762974,505486,55179084,24,10562620,0,"antarctic",5281310,0.144467,457784,0,50,1,359,8365056],["Avant avETH","Onchain Capital Allocator",751772,577890,63082728,26,12075570,0,"avant-aveth",6037785,0.124511,563829,0,50,1,386,23890230],["Stellar DEX","Dexs",739972,568819,62092541,37,11886024,0,"stellar-dex",5943012,0.124511,554979,0,50,1,528,13370320],["Perena Vaults","Onchain Capital Allocator",735447,487248,53188292,25,10181534,0,"perena-vaults",5090767,0.144467,441268,0,50,1,318,17232534],["Templar Lending","Lending",732333,562947,61451567,52,11763326,0,"templar-lending",5881663,0.124511,549250,0,50,1,459,27210513],["DeFindex","Yield Aggregator",729797,483505,52779692,25,10103318,0,"defindex",5051659,0.144467,437878,0,50,0,276,18508985],["Fira","Lending",723480,479320,52322843,34,10015866,0,"fira",5007933,0.144467,434088,0,50,1,291,19999009],["3Jane Lending","Uncollateralized Lending",712125,547413,59755879,30,11438730,0,"3jane-lending",5719365,0.124511,534094,0,50,0,437,14030807],["Neutral Trade","Onchain Capital Allocator",709436,545346,59530254,44,11395540,0,"neutral-trade",5697770,0.124511,532077,0,50,1,691,21380669],["Theo Network thBill","RWA",704898,541857,59149435,61,11322642,0,"theo-network-thbill",5661321,0.124511,528673,0,50,1,430,11810283],["Zoo Finance","Yield",700266,538296,58760728,54,11248234,0,"zoo-finance",5624117,0.124511,525199,0,50,1,642,24557589],["Anthias Labs","Risk Curators",681998,451837,49322765,17,9441578,0,"anthias-labs",4720789,0.144467,409199,0,50,1,193,7340723],["Felix CDP","CDP",658614,506279,55265645,32,10579190,0,"felix-cdp",5289595,0.124511,493960,0,50,0,585,18895180],["Drakewell","Basis Trading",657007,1179138,128715278,29,24639238,0,"drakewell",12319619,0.05333,328504,0,50,0,43,28230939],["UltraYield Vaults","Onchain Capital Allocator",656023,504287,55048275,25,10537580,0,"ultrayield-vaults",5268790,0.124511,492017,0,50,1,389,18404824],["Stellar AMM","Dexs",641697,425137,46408172,26,8883654,0,"stellar-amm",4441827,0.144467,385018,0,50,1,180,7656553],["Defa By InvoiceMate","RWA",631049,418082,45638103,33,8736244,0,"defa-by-invoicemate",4368122,0.144467,378629,0,50,1,262,7188149],["MEV Capital","Risk Curators",627543,482395,52658443,42,10080108,0,"mev-capital",5040054,0.124511,470657,0,50,1,543,8320641],["STRATO CDP","CDP",619389,410358,44794866,19,8574828,0,"strato-cdp",4287414,0.144467,371633,0,50,0,183,12637917],["Fluxion Network","Dexs",618204,409573,44709161,31,8558422,0,"fluxion-network",4279211,0.144467,370922,0,50,1,315,7128833],["Hyperbeat Earn","Yield Aggregator",612937,471167,51432831,33,9845496,0,"hyperbeat-earn",4922748,0.124511,459703,0,50,0,565,17615173],["Block Analitica","Risk Curators",604251,464490,50703958,36,9705972,0,"block-analitica",4852986,0.124511,453188,0,50,1,543,7739360],["RockSolid Network","Yield",598169,459815,50193636,30,9608284,0,"rocksolid-network",4804142,0.124511,448627,0,50,1,374,18161180],["Byreal","Dexs",597507,459306,50138084,35,9597650,0,"byreal",4798825,0.124511,448130,0,50,1,502,8878040],["TurboFlow Perps","Derivatives",584001,448924,49004749,27,9380702,0,"turboflow-perps",4690351,0.124511,438001,0,50,1,374,6664850],["Adrastea Validator","Staking Pool",580834,446489,48738962,26,9329824,0,"adrastea-validator",4664912,0.124511,435625,0,50,0,425,22106682],["Snuggle","Liquidity Manager",550124,364468,39785514,27,7615916,0,"snuggle",3807958,0.144467,330074,0,50,0,273,10681820],["Vesu","Lending",549649,314238,34302356,45,6566306,0,"vesu",3283153,0.167415,412237,0,50,1,855,8910633],["Strata Markets","Yield",539424,414657,45264159,32,8664662,0,"strata-markets",4332331,0.124511,404568,0,50,1,394,14899908],["Syntropia","Yield Aggregator",535250,411448,44913900,28,8597614,0,"syntropia",4298807,0.124511,401437,0,50,0,395,13588961],["3F","Leveraged Farming",528988,949381,103634884,22,19838240,0,"3f",9919120,0.05333,264494,0,50,0,173,40368186],["alphagrowth","Risk Curators",519667,399470,43606334,35,8347314,0,"alphagrowth",4173657,0.124511,389750,0,50,1,407,5798353],["Y10K Capital","Risk Curators",509770,914890,99869909,25,19117532,0,"y10k-capital",9558766,0.05333,254885,0,50,1,122,28339301],["Flowdesk","Risk Curators",506997,909913,99326592,15,19013528,0,"flowdesk",9506764,0.05333,253499,0,50,1,73,28044836],["SuperEarn","Yield",501935,332542,36300419,30,6948784,0,"superearn",3474392,0.144467,301161,0,50,1,319,9764948],["GrowiHF","Yield",498656,383319,41843256,41,8009818,0,"growihf",4004909,0.124511,373992,0,50,1,614,12818453],["Boros","Interest Rate Derivatives",489252,376090,41054140,24,7858762,0,"boros",3929381,0.124511,366939,0,50,0,464,6838100],["BTCFi CDP","CDP",488125,279064,30462771,48,5831316,0,"btcfi-cdp",2915658,0.167415,366094,0,50,0,936,6039993],["YieldFi","Yield Aggregator",473819,364227,39759164,50,7610872,0,"yieldfi",3805436,0.124511,355364,0,50,0,677,10760030],["BIMA CDP","CDP",463867,356576,38924056,45,7451012,0,"bima-cdp",3725506,0.124511,347900,0,50,0,535,9657334],["Monolith Market","CDP",460219,304904,33283509,37,6371274,0,"monolith-market",3185637,0.144467,276131,0,50,0,191,7156099],["Waterline","Risk Curators",452932,812882,88734617,19,16985966,0,"waterline",8492983,0.05333,226466,0.01,50,1,72,22598710],["August Digital","Risk Curators",450574,808650,88272701,32,16897544,0,"august-digital",8448772,0.05333,225287,0.01,50,1,73,22373995],["Gamma Research","Risk Curators",443540,796025,86894558,21,16633734,0,"gamma-research",8316867,0.05333,221770,0.01,50,1,72,21709938],["NEMO Trading","Risk Curators",425916,764396,83441842,17,15972800,0,"nemo-trading",7986400,0.05333,212958,0.01,50,1,56,20088275],["Shift DeFi","Yield",423773,760550,83022031,42,15892438,0,"shift-defi",7946219,0.05333,211887,0.01,50,1,45,47599147],["BEND","Lending",411375,316225,34519319,33,6607838,0,"bend",3303919,0.124511,308531,0,50,1,388,9018862],["Aftermath afLP","Yield",404225,267807,29233993,26,5596098,0,"aftermath-aflp",2798049,0.144467,242535,0.01,50,1,233,6451190],["Qearn","Staking Pool",403247,309977,33837284,31,6477280,0,"qearn",3238640,0.124511,302435,0,50,0,604,10991952],["Flying Tulip ftUSD","Yield Aggregator",394306,261235,28516592,27,5458770,0,"flying-tulip-ftusd",2729385,0.144467,236584,0.01,50,0,201,5694315],["BisonFi","Dexs",391144,701990,76629605,26,14668772,0,"bisonfi",7334386,0.05333,195572,0.01,50,1,80,20001683],["CommunityV3","Dexs",363769,652860,71266504,27,13642144,0,"communityv3",6821072,0.05333,181885,0.01,50,1,26,17407286],["Syntetika","Risk Curators",360699,647350,70665066,16,13527014,0,"syntetika",6763507,0.05333,180350,0.01,50,1,87,14612979],["StableHodl","Yield",345766,265792,29013969,43,5553980,0,"stablehodl",2776990,0.124511,259324,0,50,1,509,6358544],["Granite","Lending",337782,259654,28343970,36,5425726,0,"granite",2712863,0.124511,253336,0.01,50,1,528,6183687],["Nucleus","Yield Aggregator",317764,244267,26664268,40,5104190,0,"nucleus",2552095,0.124511,238323,0.01,50,0,703,5007171],["SharpByte Capital","Risk Curators",305765,548760,59902986,21,11466890,0,"sharpbyte-capital",5733445,0.05333,152883,0.01,50,1,72,10649873],["Agua","Onchain Capital Allocator",294938,529328,57781710,22,11060826,0,"agua",5530413,0.05333,147469,0.01,50,1,103,20194381],["Tessera V","Dexs",287969,516821,56416471,24,10799486,0,"tessera-v",5399743,0.05333,143985,0.01,50,1,77,11128196],["Exponent Strategy Vaults","Onchain Capital Allocator",269178,483097,52735173,19,10094796,0,"exponent-strategy-vaults",5047398,0.05333,134589,0.01,50,1,150,16952539],["Pangolins","Risk Curators",266478,478252,52206202,18,9993538,0,"pangolins",4996769,0.05333,133239,0.01,50,1,71,8184353],["BULK","Derivatives",265549,476583,52024083,19,9958676,0,"bulk",4979338,0.05333,132775,0.01,50,1,159,7473241],["HertzFlow","Derivatives",255434,458431,50042527,16,9579358,0,"hertzflow",4789679,0.05333,127717,0.01,50,1,75,6937718],["Icarus CL","Dexs",242752,435669,47557900,24,9103740,0,"icarus-cl",4551870,0.05333,121376,0.01,50,1,85,8023861],["T3tris Finance","Onchain Capital Allocator",242334,434919,47476040,24,9088070,0,"t3tris-finance",4544035,0.05333,121167,0.01,50,1,142,13863510],["NUVA","Yield",238739,428467,46771731,45,8953248,0,"nuva",4476624,0.05333,119370,0.01,50,1,130,15864571],["Loopscale Curation","Risk Curators",233862,419715,45816366,14,8770368,0,"loopscale-curation",4385184,0.05333,116931,0.01,50,1,45,6374060],["Vault Street","RWA",229779,412387,45016395,23,8617234,0,"vault-street",4308617,0.05333,114890,0.01,50,1,127,7001824],["Valantis stHYPE Restaking","Restaking",224242,402449,43931580,15,8409574,0,"valantis-sthype-restaking",4204787,0.05333,112121,0.01,50,0,15,8193911],["SUBFROST","Decentralized BTC",224184,402345,43920244,17,8407404,0,"subfrost",4203702,0.05333,112092,0.01,50,0,108,7781298],["DAMM Capital","Risk Curators",222948,400127,43678101,16,8361052,0,"damm-capital",4180526,0.05333,111474,0.01,50,1,65,5816640],["Exponent Risk Tranching","Yield",218797,392678,42864892,25,8205384,0,"exponent-risk-tranching",4102692,0.05333,109399,0.01,50,1,122,13424399],["Temple","Dexs",213890,383870,41903489,23,8021348,0,"temple",4010674,0.05333,106945,0.01,50,1,95,6296885],["Monarq","Risk Curators",208838,374804,40913855,12,7831908,0,"monarq",3915954,0.05333,104419,0.01,50,1,67,5132234],["GoonFi","Dexs",194069,348298,38020399,23,7278030,0,"goonfi",3639015,0.05333,97035,0.01,50,1,75,5227088],["Vena Finance","Lending",178272,319946,34925484,28,6685588,0,"vena-finance",3342794,0.05333,89136,0.01,50,1,178,9223143],["Swan DAO","CDP",156859,281517,30730584,15,5882582,0,"swan-dao",2941291,0.05333,78430,0.02,50,0,2,6142072],["Mezzanine","Yield",141804,254498,27781127,26,5317984,0,"mezzanine",2658992,0.05333,70902,0.02,50,1,18,5851280]];
+var BOARD_TOTAL = 237543413;
+        var BOARD_IMPLIED_TOTAL = 1850088087;
         var ALL = BOARD_TOP.concat(BOARD_EXTRA);
         /* Protocols DefiLlama currently reports no TVL for at all (their
            TVL feeds return empty). Their rows keep their 2026-11-14
            snapshot values and are flagged as such wherever they render,
            instead of being silently presented as current data. */
-        var STALE_SLUGS = { "plume-vaults": 1, "opentrade": 1, "sygnum-fiusd-liquidity-fund": 1, "vault-street": 1 };
+        var STALE_SLUGS = {}; /* v9 snapshot (2026-11-14) carries TVL for all 178 rows; the live refresh flags a row only if DefiLlama later stops reporting TVL for it. */
         /* The board date each stale row's kept values come from. Rows
            that lose their DefiLlama TVL in a later live refresh are
            added here with the date of the last board that priced them. */
-        var STALE_DATE = { "plume-vaults": "2026-11-14", "opentrade": "2026-11-14", "sygnum-fiusd-liquidity-fund": "2026-11-14", "vault-street": "2026-11-14" };
+        var STALE_DATE = {};
         var previewBody = document.getElementById("previewBody");
         var headRow = document.getElementById("boardHeadRow");
         var titleEl = document.getElementById("boardTitle");
@@ -2814,13 +3411,15 @@ var BOARD_TOTAL = 1506726482;
         var watchlist = (window.__tlrWatchlist || []).slice();
         var access = window.__tlrAccess || null;
 
-        function hasAccess() { return !!(access && (access.kind === "trial" || access.kind === "paid")); }
+        function hasAccess() { return !!(access && (access.kind === "trial" || access.kind === "paid" || access.kind === "admin")); }
         function isSignedIn() { return !!window.__tlrUser; }
         function isStarred(r) { return watchlist.indexOf(r[8]) !== -1; }
         function fmtMoney(v) {
+          if (typeof v !== "number" || !isFinite(v)) return "—";
           return "$" + Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
         }
         function fmtCompact(v) {
+          if (typeof v !== "number" || !isFinite(v)) return "—";
           if (v >= 1e9) return "$" + (v / 1e9).toFixed(2) + "B";
           if (v >= 1e6) return "$" + (v / 1e6).toFixed(1) + "M";
           if (v >= 1e3) return "$" + (v / 1e3).toFixed(0) + "K";
@@ -2837,7 +3436,7 @@ var BOARD_TOTAL = 1506726482;
             var q = state.q.toLowerCase();
             list = list.filter(function (x) { return x.r[0].toLowerCase().indexOf(q) !== -1; });
           }
-          var key = state.sort === "readiness" ? 5 : state.sort === "farm" ? 6 : 2;
+          var key = state.sort === "readiness" ? 5 : state.sort === "farm" ? 11 : 2;
           list.sort(function (a, b) {
             return (b.r[key] - a.r[key]) || (b.r[2] - a.r[2]) || (a.r[0] < b.r[0] ? -1 : a.r[0] > b.r[0] ? 1 : 0);
           });
@@ -2878,7 +3477,7 @@ var BOARD_TOTAL = 1506726482;
           if (r[1]) {
             var sub = document.createElement("span");
             sub.className = "proto-sub";
-            sub.textContent = r[1];
+            sub.textContent = r[1] + " · implied " + fmtMoney(r[9]) + " · score " + r[5];
             td.appendChild(sub);
           }
           return td;
@@ -2900,7 +3499,7 @@ var BOARD_TOTAL = 1506726482;
           var tr = document.createElement("tr");
           tr.appendChild(rankCell(rank));
           tr.appendChild(protoCell(r));
-          tr.appendChild(numCell("Implied value", fmtMoney(r[2]), "val"));
+          tr.appendChild(numCell("Expected value", fmtMoney(r[2]), "val"));
           tr.appendChild(numCell("Share of board", (r[2] / BOARD_TOTAL * 100).toFixed(1) + "%"));
           return tr;
         }
@@ -2908,10 +3507,10 @@ var BOARD_TOTAL = 1506726482;
           var tr = document.createElement("tr");
           tr.appendChild(rankCell(rank));
           tr.appendChild(protoCell(r));
-          tr.appendChild(numCell("Implied value", fmtMoney(r[2]), "val"));
-          tr.appendChild(numCell("Value range", fmtCompact(r[3]) + " – " + fmtCompact(r[4])));
-          tr.appendChild(numCell("Readiness", String(r[5])));
-          tr.appendChild(numCell("Farm eff. / $100", fmtCompact(r[6])));
+          tr.appendChild(numCell("Expected value", fmtMoney(r[2]), "val"));
+          tr.appendChild(numCell("Implied range", fmtCompact(r[3]) + " – " + fmtCompact(r[4])));
+          tr.appendChild(numCell("Launch odds", (r[10] * 100).toFixed(1) + "%" + (r[15] === null ? " · age unknown" : "")));
+          tr.appendChild(numCell("Net / hour", fmtCompact(r[11]) + (r[14] ? " · crowded" : "")));
           tr.appendChild(numCell("Share", (r[2] / BOARD_TOTAL * 100).toFixed(1) + "%"));
           return tr;
         }
@@ -2928,7 +3527,7 @@ var BOARD_TOTAL = 1506726482;
           var chip = document.createElement("button");
           chip.type = "button";
           chip.className = "lock-chip lock-chip-btn";
-          chip.innerHTML = LOCK_SVG + hiddenCount + " more protocols — Pro";
+          chip.innerHTML = LOCK_SVG + hiddenCount + (hiddenCount === 1 ? " more protocol — Pro" : " more protocols — Pro");
           td.appendChild(chip);
           tr.appendChild(td);
           return tr;
@@ -2963,8 +3562,8 @@ var BOARD_TOTAL = 1506726482;
         function renderHead() {
           headRow.textContent = "";
           var cols = hasAccess()
-            ? ["#", "Protocol", "Implied value", "Value range", "Readiness", "Farm eff. / $100", "Share"]
-            : ["#", "Protocol", "Implied value", "Share of board"];
+            ? ["#", "Protocol", "Expected value", "Implied range", "Launch odds", "Net / hour", "Share"]
+            : ["#", "Protocol", "Expected value", "Share of board"];
           cols.forEach(function (c, i) {
             var th = document.createElement("th");
             if (i >= 2) th.className = "num";
@@ -2974,22 +3573,28 @@ var BOARD_TOTAL = 1506726482;
         }
         function renderSectionText() {
           var member = hasAccess();
+          var isAdmin = !!(access && access.kind === "admin");
           if (titleEl) titleEl.textContent = member ? "The full board — all 178 protocols" : "The board: free preview, top 10";
-          if (introEl) introEl.textContent = member
-            ? "Every protocol on the board, with its estimated value, a value range, a launch-readiness score and farm efficiency. Your " + (access.plan || "Pro") + (access.kind === "trial" ? " trial" : " plan") + " is running, so you can page through all of it below, six rows at a time."
-            : "These are the ten biggest estimated values on the board right now. Pro shows all 178 rows, with a value range, a launch-readiness score and farm efficiency for each protocol.";
+          if (introEl) introEl.textContent = isAdmin
+            ? "Full access as the owner — every protocol on the board, ranked by expected value, with its implied value, a value range, launch odds and net value per hour of farming. Page through all of it below, six rows at a time."
+            : member
+            ? "Every protocol on the board, ranked by expected value — its estimated launch value times its launch odds — with its implied value, a value range, launch odds and net value per hour of farming. Your " + (access.plan || "Pro") + (access.kind === "trial" ? " trial" : " plan") + " is running, so you can page through all of it below, six rows at a time."
+            : "These are the ten biggest expected values on the board right now. Pro shows all 178 rows, with implied values, value ranges, launch odds and farm economics for each protocol.";
           if (headTitleEl) headTitleEl.textContent = member ? "Full board — all 178 protocols · data as of " + DATA_AS_OF + " (DefiLlama)" : "Implied valuation leaderboard";
-          if (headNoteEl) headNoteEl.textContent = member
+          if (headNoteEl) headNoteEl.textContent = isAdmin
+            ? "ADMIN · FULL ACCESS"
+            : member
             ? (access.kind === "trial"
               ? (access.plan || "Pro") + " TRIAL · " + access.daysLeft + (access.daysLeft === 1 ? " DAY" : " DAYS") + " LEFT"
               : (access.plan || "Pro") + " · ACTIVE · " + access.daysLeft + (access.daysLeft === 1 ? " DAY" : " DAYS") + " LEFT")
-            : "MODEL RADAR-5 · DATA AS OF " + DATA_AS_OF + " — DEFILLAMA";
+            : "MODEL RADAR-6 · DATA AS OF " + DATA_AS_OF + " — DEFILLAMA";
           if (trialBtn) trialBtn.hidden = member;
           // Pro/trial entry points at the top (hero) and below the
           // board swap to the account's current plan state once a
           // trial or paid plan is active, instead of offering to
           // start a trial the account already has.
-          var stateText = member
+          var stateText = isAdmin ? "Admin · full access"
+            : member
             ? (access.plan || "Pro") + (access.kind === "trial" ? " trial · " : " · active · ") + access.daysLeft + (access.daysLeft === 1 ? " day" : " days") + " left"
             : "";
           var heroBtn = document.getElementById("heroTrialBtn");
@@ -3007,7 +3612,7 @@ var BOARD_TOTAL = 1506726482;
           var frag = document.createDocumentFragment();
           if (!accessible.length) {
             if (!hasAccess() && hiddenCount > 0) {
-              frag.appendChild(emptyRow(4, hiddenCount + (hiddenCount === 1 ? " protocol matches" : " protocols match") + ", and they all sit past the free top 10. Start the free trial to see them."));
+              frag.appendChild(emptyRow(4, hiddenCount + (hiddenCount === 1 ? " protocol match, and it sits" : " protocols match, and they all sit") + " past the free top 10. Start the free trial to see them."));
               frag.appendChild(summaryLockedRow(hiddenCount));
             } else {
               frag.appendChild(emptyRow(hasAccess() ? 7 : 4, emptyText()));
@@ -3033,11 +3638,11 @@ var BOARD_TOTAL = 1506726482;
           if (!countEl) return;
           if (!isFiltering()) { countEl.textContent = ""; return; }
           var locked = hasAccess() ? 0 : list.filter(function (x) { return x.rank >= 10; }).length;
-          var txt = list.length + (list.length === 1 ? " protocol matches" : " protocols match");
+          var txt = list.length + (list.length === 1 ? " protocol match" : " protocols match");
           if (state.watchOnly) txt += " in your watchlist";
           if (state.q) txt += " for “" + state.q + "”";
           if (state.cat) txt += " in " + state.cat;
-          if (locked) txt += " — " + locked + " of them sit past the free top 10; the free trial shows them in full";
+          if (locked) txt += " — " + locked + (locked === 1 ? " of them sits" : " of them sit") + " past the free top 10; the free trial shows them in full";
           countEl.textContent = txt + ".";
         }
         function render() {
@@ -3143,6 +3748,11 @@ var BOARD_TOTAL = 1506726482;
             if (watchToggle) watchToggle.setAttribute("aria-pressed", "false");
           }
           render();
+          // The owner never sees trial or payment buttons anywhere
+          // on the page — he already has full access. Everyone else
+          // keeps them exactly as before.
+          var adminNow = access && access.kind === "admin";
+          document.querySelectorAll(".tier [data-plan], .founding [data-plan]").forEach(function (b) { b.hidden = adminNow; });
           if (access.kind !== "signed-out" && access.kind !== "loading") checkEdition();
         }
         window.__tlrAccessListeners = window.__tlrAccessListeners || [];
@@ -3155,24 +3765,28 @@ var BOARD_TOTAL = 1506726482;
         /* ----- Live refresh — every 20 minutes -----
            While the page is open it re-fetches TVL from DefiLlama's
            public API every 20 minutes and re-prices the board in the
-           browser with the same fixed radar-5 model: a log-log size
-           baseline (slope 0.522, intercept 6.965) whose growth is
-           blended with the protocol's category growth using the
-           shrunk category weight n/(n+12). Value intervals and farm
-           efficiency scale with the new implied value; launch
-           readiness nudges with blended TVL growth. The refresh only
-           touches the rows the signed-in account can see — all 178
-           with an active trial or paid plan, the top-10 preview
-           without one — and it never blanks the board: if the fetch
-           fails, the last good board stays on screen with its date.
-           The last good board is kept in localStorage with its
+           browser with the same fixed radar-6 model: a log-log size
+           baseline (slope 0.522, intercept 6.965) times the protocol's
+           shrunk category factor. Radar-6 has NO growth, maturity or
+           chain multipliers — they made both held-out tests worse, so
+           they were dropped. Launch odds come from the protocol's age
+           and do not change in a refresh; expected value is the new
+           implied value times those odds, the conformal P10–P90 range
+           scales with the implied value, and the farm numbers (net per
+           hour, break-even) are recomputed from the new expected value
+           with the row's own plan (hold from age, capital tier).
+           The refresh only touches the rows the signed-in account can
+           see — all 178 with an active trial or paid plan, the top-10
+           preview without one — and it never blanks the board: if the
+           fetch fails, the last good board stays on screen with its
+           date. The last good board is kept in localStorage with its
            timestamp, so reopening the page within 20 minutes shows
            it instantly and skips the fetch. */
         var REFRESH_MS = 20 * 60 * 1000;
         var LLAMA_URL = "https://api.llama.fi/protocols";
-        var BOARD_CACHE_KEY = "tlr-board-cache-v1";
-        var MODEL_INTERCEPT = 6.965, MODEL_SLOPE = 0.522;
-        var SNAP_TVL = {"steakhouse-financial":2469870349.67,"gauntlet":1565246069.62,"veda":1457234935.07,"usdd":945718388.41,"upshift":517693735.37,"hive-protocol":172962240.03,"nonce-capital":470632347.27,"rockawayx":261938022.37,"onre":292519029.35,"tydro":454592994.67,"k3-capital":170898306.56,"symbiotic":212889889.45,"hyperithm":167947410.21,"clearstar":126919967.99,"bittensor-dtao":314803681.04,"lofty":101449802.03,"r25":195355314.18,"theo-network-thbill":45763552.99,"galaxy-curation":138796725.32,"b14g":131458517.56,"lagoon":149172205.44,"axis":78086454.79,"ember":84552180.5,"lightning-network":180416936.86,"tori-finance":73237363.34,"curvance":136043054.07,"gami-labs":67230310.34,"doppler-finance":84679275.31,"armitage-by-wintermute":100504786.06,"saturn":121963661.63,"aegis-yusd":34463285.08,"tulipa-capital":47186732.04,"valos":106641238.62,"manta-cedefi":26356614.02,"arrakis-modular":46725826.78,"re7-labs":40823255.37,"keyrock":83012902.23,"3jane-lending":99226491.99,"ultrayield-curator":37150542.29,"flux-finance":43250703.94,"apex-omni":24704402.83,"liminal-basis":22485809.23,"anemoy-capital":28296654.72,"firelight":48615746.06,"project-x":33306352.39,"xrpl-dex":26805886.13,"vishwa":39448176.13,"xion-finance":18739282.72,"origami-finance":23110987.23,"mezo-earn":46219867.64,"3f":39599631.73,"current":48269846.44,"decibel":29261887.11,"marginfi-lending":24493090.44,"native-credit-pool":18495968.47,"infinifi":63261803.5,"bitlayer-ybtc-family":23831914.79,"chain-fusion":17937857.31,"reti-pooling":59959192.14,"exponent-yield-exchange":49046362.92,"steer-protocol":12590849.57,"y10k-capital":26532538.37,"templar-lending":24110378.54,"agni-finance":14804274.73,"august-digital":27719865.74,"bouncebit-prime":11442285.11,"vfat.io":22864404.89,"mystic-finance-lending":24085188.62,"phoenix-perp":23541640.24,"noon":38644045.16,"9summits":14382917.9,"gmx-solana":21562253.28,"d2-finance":21810100.08,"plasma-one":30293454.64,"shift-defi":77647022.71,"risex":21606458.43,"communityv3":30887135.22,"hakutora":15602802.19,"gamma-research":24572303.36,"fstswap":11627419.87,"hylo-protocol":26153520.23,"yuzu-money":49189323.43,"waterline":22267618.19,"makina":36843597.54,"goose":12798423.85,"reya-perps":9948388.69,"katana-pre-launch":17038593.39,"plasma-saving-vaults":31161991.71,"felix-vaults":27493920.58,"binaryx-platform":9007216.27,"nemo-trading":19331421.12,"felix-cdp":19330772.21,"neutral-trade":19722577.4,"fira":21368302.95,"bisonfi":20580133.37,"flowdesk":16661162.52,"lulo":20372918.31,"mev-capital":7485833.37,"vesu":12909913.78,"avant-aveth":25045281.81,"stellar-dex":11679874.83,"syncswap":6431517.81,"paimon":14131712.86,"noble":11652805.08,"zoo-finance":18760923.1,"abstract":7735208.51,"metalx-swap":6753717.01,"tau-labs":9012870.05,"block-analitica":7420904.89,"katana-dex":6656025.69,"predict-fun":7827893.31,"perena-vaults":23267638.4,"syntetika":12843775.18,"temple":8950663.96,"manifest-trade":8074797.19,"antarctic":8752347.38,"tempo-stablecoin-dex":13008546.41,"hyperbeat-earn":17070372.17,"snuggle":9884843.46,"yieldfi":10414086.88,"flying-tulip-ftusd":4813204.63,"sharpbyte-capital":9909989.63,"rif-on-chain":10107191.47,"turboflow-perps":6777268.48,"ultrayield-vaults":16845028.54,"agua":19843743.69,"set-protocol":8586349.02,"byreal":7320186.56,"defindex":17822161.02,"defa-by-invoicemate":7188903.0,"alphagrowth":5106016.64,"exponent-risk-tranching":17668039.42,"bima-cdp":8564829.79,"adrastea-validator":18520521.74,"nucleus":6882570.95,"bend":8808388.83,"tessera-v":9260334.36,"anthias-labs":6982477.68,"bulk":6724336.93,"fluxion-network":6954538.75,"syntropia":13159426.69,"rocksolid-network":15383246.54,"icarus-cl":7996453.04,"monolith-market":9850873.36,"t3tris-finance":12930211.56,"growihf":10421100.95,"valantis-sthype-restaking":8512863.08,"strato-cdp":11800131.9,"exponent-strategy-vaults":13554374.54,"granite":6055851.01,"nuva":15351584.92,"subfrost":6790907.66,"stellar-amm":5827666.92,"damm-capital":5193834.83,"strata-markets":11984776.64,"boros":4693102.55,"btcfi-cdp":4573113.06,"qearn":9697878.24,"swan-dao":8790723.39,"loopscale-curation":5290793.8,"kava-mint":7689137.78,"superearn":10476660.67,"monarq":4400785.5,"stablehodl":6357623.68,"pangolins":5057071.66,"vena-finance":5263789.51,"goonfi":3541499.89,"aftermath-aflp":5763841.92,"mezzanine":6466083.24,"hertzflow":1777947.35,"bucket-cdp":240025.68};
+        var BOARD_CACHE_KEY = "tlr-board-cache-v2"; /* v2: radar-6 rows (expected value + odds + farm economics); v1 caches must not load into them. */
+        var MODEL_INTERCEPT = 6.964566512435219, MODEL_SLOPE = 0.5222655485140031;
+        var SNAP_TVL = {"steakhouse-financial":2753981495,"gauntlet":1577685462,"veda":1563415482,"nonce-capital":513783671,"usdd":1055793606,"bittensor-dtao":376026255,"rockawayx":292506628,"onre":308882355,"upshift":499083733,"hyperithm":221638535,"opentrade":241501527,"k3-capital":207711162,"hive-protocol":198776765,"symbiotic":253923299,"plume-vaults":211537977,"r25":198206607,"clearstar":161773491,"galaxy-curation":129994276,"tori-finance":77392441,"b14g":173941404,"lightning-network":217862346,"saturn":154313682,"axis":70145354,"armitage-by-wintermute":103480212,"valos":106328133,"lofty":101135900,"noble":83040073,"keyrock":83070632,"ember":90012351,"lagoon":151263522,"doppler-finance":93316487,"gami-labs":63109489,"aegis-yusd":34465848,"curvance":136345059,"tulipa-capital":52404471,"re7-labs":46889655,"drakewell":28230939,"tydro":111314194,"manta-cedefi":26526263,"liminal-basis":25662087,"mezo-earn":53638061,"ultrayield-curator":40359035,"firelight":51272081,"vishwa":45307916,"decibel":29253135,"3f":40368186,"infinifi":70716524,"project-x":34354598,"apex-omni":26834758,"y10k-capital":28339301,"flowdesk":28044836,"gmx-solana":22620052,"anemoy-capital":27927845,"phoenix-perp":22522562,"plasma-one":31926318,"yuzu-money":57346091,"xrpl-dex":27708356,"risex":21553525,"waterline":22598710,"august-digital":22373995,"xion-finance":22019898,"arrakis-modular":48488073,"origami-finance":28834258,"gamma-research":21709938,"reti-pooling":65254391,"predict-fun":10662527,"bitlayer-ybtc-family":27174703,"current":49631964,"nemo-trading":20088275,"project-0":48867055,"shift-defi":47599147,"makina":38711093,"exponent-yield-exchange":45177163,"bouncebit-prime":11443356,"flux-finance":43614505,"hylo-protocol":29173196,"bisonfi":20001683,"hakutora":16194180,"9summits":16040161,"noon":38329220,"felix-vaults":31906510,"plasma-saving-vaults":31744697,"chain-fusion":20121715,"communityv3":17407286,"syntetika":14612979,"tempo-stablecoin-dex":17043713,"katana-pre-launch":17633413,"agni-finance":15126696,"vfat.io":28071625,"sygnum-fiusd-liquidity-fund":14194453,"mystic-finance-lending":30236632,"paimon":14099539,"estate-protocol":13945568,"avant-aveth":23890230,"stellar-dex":13370320,"marginfi-lending":27713022,"templar-lending":27210513,"d2-finance":22590871,"lulo":24457058,"reya-perps":9800082,"sharpbyte-capital":10649873,"3jane-lending":14030807,"tau-labs":10548591,"neutral-trade":21380669,"theo-network-thbill":11810283,"zoo-finance":24557589,"fstswap":11751516,"agua":20194381,"rif-on-chain":16676100,"goose":12798539,"abstract":9383801,"tessera-v":11128196,"felix-cdp":18895180,"antarctic":8365056,"ultrayield-vaults":18404824,"perena-vaults":17232534,"defindex":18508985,"exponent-strategy-vaults":16952539,"mev-capital":8320641,"fira":19999009,"pangolins":8184353,"bulk":7473241,"hyperbeat-earn":17615173,"binaryx-platform":8993770,"native-credit-pool":19086720,"manifest-trade":9084105,"block-analitica":7739360,"rocksolid-network":18161180,"byreal":8878040,"hertzflow":6937718,"set-protocol":10110428,"anthias-labs":7340723,"turboflow-perps":6664850,"adrastea-validator":22106682,"icarus-cl":8023861,"t3tris-finance":13863510,"nuva":15864571,"stellar-amm":7656553,"loopscale-curation":6374060,"katana-dex":7469630,"defa-by-invoicemate":7188149,"steer-protocol":13740727,"strata-markets":14899908,"syncswap":7266961,"vault-street":7001824,"metalx-swap":7194753,"syntropia":13588961,"bucket-cdp":12689880,"strato-cdp":12637917,"fluxion-network":7128833,"valantis-sthype-restaking":8193911,"subfrost":7781298,"damm-capital":5816640,"alphagrowth":5798353,"exponent-risk-tranching":13424399,"temple":6296885,"growihf":12818453,"boros":6838100,"monarq":5132234,"kava-mint":10497149,"snuggle":10681820,"yieldfi":10760030,"bima-cdp":9657334,"goonfi":5227088,"superearn":9764948,"vena-finance":9223143,"bend":9018862,"vesu":8910633,"qearn":10991952,"monolith-market":7156099,"swan-dao":6142072,"btcfi-cdp":6039993,"aftermath-aflp":6451190,"stablehodl":6358544,"flying-tulip-ftusd":5694315,"granite":6183687,"mezzanine":5851280,"nucleus":5007171};
         var refTvl = {};
         Object.keys(SNAP_TVL).forEach(function (k) { refTvl[k] = SNAP_TVL[k]; });
         var lastUpdatedMs = null;
@@ -3182,10 +3796,49 @@ var BOARD_TOTAL = 1506726482;
            just now", never the snapshot date. */
         var boardShownMs = Date.now();
         var refreshInFlight = false;
+        var refreshFailed = false;
         var freshnessEl = document.getElementById("boardFreshness");
         var updatingEl = document.getElementById("boardUpdating");
 
+        /* Shrunk category factors from the radar-6 fit (category's mean
+           residual, shrunk n/(n+12), clamped 0.3–3.0). A factor above 1
+           lifts the size baseline; below 1 it cuts it. */
+        var CAT_FACTORS = {"Prediction Market":1.6525276850418111,"Basis Trading":1.495090007541224,"CEX":1.3723762048559969,"Canonical Bridge":1.3452366155417939,"Collateral Management":1.2953044763055355,"Privacy":1.2606849969197016,"Derivatives":1.2097673913123506,"Token Locker":1.1926273086475179,"Cross Chain Bridge":1.1860252102380018,"Decentralized AI":1.17790665715689,"Chain":1.1672228768658337,"Risk Curators":1.1577183688614738,"NFT Marketplace":1.1143866922939578,"Options":1.0844199566404704,"RWA":1.0830465026361598,"Dexs":1.0656029730812322,"AI Agents":0.9996018684092377,"Leveraged Farming":0.998684003709416,"Launchpad":0.9966066402416133,"Indexes":0.9842203114650054,"Restaking":0.9736276636118184,"Bridge":0.9724525815784537,"DOR":0.9343299486040217,"Dual-Token Stablecoin":0.8756547266973048,"Payments":0.8439510266766206,"Liquid Restaking":0.8399106101103131,"Onchain Capital Allocator":0.7994927318340629,"CDP":0.7917027021033762,"Liquidity Manager":0.7677150663635376,"Yield Aggregator":0.7642891592699836,"Yield":0.734077925024436,"Lending":0.7276465813856463,"Liquid Staking":0.655946734036277,"Staking Pool":0.6432489218153485};
+        /* Launch odds by age, from the snapshot's own peer record:
+           under 6 months 5.3%, 6–12 months 14.4%, 1–2 years 12.5%,
+           2–3 years 16.7%, over 3 years 28.7%, unknown listing date
+           32.2%. The unknown-age group is the most tokenised in the
+           snapshot — a data quirk, not a promise that a launch is near. */
+        var ODDS_BINS = [[0, 180, 0.05333], [180, 365, 0.144467], [365, 730, 0.124511], [730, 1095, 0.167415], [1095, null, 0.287312]];
+        var ODDS_UNKNOWN = 0.322237;
+        function oddsForAge(ageDays) {
+          if (ageDays === null || ageDays === undefined) return ODDS_UNKNOWN;
+          for (var i = 0; i < ODDS_BINS.length; i++) {
+            var b = ODDS_BINS[i];
+            if (ageDays >= b[0] && (b[1] === null || ageDays < b[1])) return b[2];
+          }
+          return ODDS_UNKNOWN;
+        }
         function modelBaseline(tvl) { return Math.exp(MODEL_INTERCEPT) * Math.pow(tvl, MODEL_SLOPE); }
+        function modelImplied(tvl, cat) { return modelBaseline(tvl) * (CAT_FACTORS[cat] || 1); }
+        /* Farm economics from a row's own figures, mirroring the
+           entry's farmEconomics: hold from age (60 days under 6 months,
+           45 under a year, 30 otherwise / unknown), gas = setup + $2 a
+           week, hours = setup + 10 minutes a week + claiming. Net per
+           hour is expected value chased per hour; break-even is the
+           share of the expected value that must arrive as an airdrop
+           for the farm to cover its gas. */
+        function farmEconomicsFor(expected, ageDays, capital) {
+          var hold = ageDays === null || ageDays === undefined ? 30 : ageDays < 180 ? 60 : ageDays < 365 ? 45 : 30;
+          var weeks = Math.ceil(hold / 7);
+          var gas = 3 + (capital >= 150 ? 8 : 4) + 2 * weeks;
+          var hours = 0.25 + (weeks * 10) / 60 + 0.25;
+          return {
+            netPerHour: expected > 0 ? Math.round(expected / hours) : 0,
+            breakEven: expected > 0 ? Math.round((gas / expected) * 10000) / 100 : 100,
+            gas: gas, hours: hours
+          };
+        }
         function medianOf(nums) {
           if (!nums.length) return 0;
           var s = nums.slice().sort(function (a, b) { return a - b; });
@@ -3200,50 +3853,34 @@ var BOARD_TOTAL = 1506726482;
            returned in `stale`. */
         function tlrRepriceRows(rows, refTvlMap, tvlBySlug) {
           var i, r, slug, fresh, ref;
-          var growthByCat = {}, residByCat = {}, growths = {};
-          for (i = 0; i < rows.length; i++) {
-            r = rows[i]; slug = r[8]; fresh = tvlBySlug[slug]; ref = refTvlMap[slug];
-            if (typeof fresh === "number" && fresh > 0 && typeof ref === "number" && ref > 0) {
-              growths[slug] = fresh / ref;
-              (growthByCat[r[1]] = growthByCat[r[1]] || []).push(Math.log(fresh / ref));
-              (residByCat[r[1]] = residByCat[r[1]] || []).push(r[2] / modelBaseline(ref));
-            }
-          }
-          var catMedianLogGrowth = {}, catMedianResid = {}, catW = {};
-          Object.keys(growthByCat).forEach(function (cat) {
-            catMedianLogGrowth[cat] = medianOf(growthByCat[cat]);
-            catW[cat] = growthByCat[cat].length / (growthByCat[cat].length + 12);
-          });
-          Object.keys(residByCat).forEach(function (cat) { catMedianResid[cat] = medianOf(residByCat[cat]); });
           var updated = 0, stale = [];
           for (i = 0; i < rows.length; i++) {
             r = rows[i]; slug = r[8]; fresh = tvlBySlug[slug]; ref = refTvlMap[slug];
-            if (!(typeof fresh === "number" && fresh > 0)) { stale.push(slug); continue; }
-            if (typeof ref === "number" && ref > 0) {
-              var w = catW[r[1]] != null ? catW[r[1]] : 0;
-              var logGrowth = Math.log(fresh / ref);
-              var blendedLog = (1 - w) * logGrowth + w * (catMedianLogGrowth[r[1]] != null ? catMedianLogGrowth[r[1]] : logGrowth);
-              var blendedGrowth = Math.exp(blendedLog);
-              var sizeFactor = modelBaseline(fresh) / modelBaseline(ref);
-              var catFactor = Math.pow(Math.exp(catMedianLogGrowth[r[1]] != null ? catMedianLogGrowth[r[1]] : logGrowth), MODEL_SLOPE);
-              var factor = Math.exp((1 - w) * Math.log(sizeFactor) + w * Math.log(catFactor));
-              r[2] = Math.round(r[2] * factor);
-              r[3] = Math.round(r[3] * factor);
-              r[4] = Math.round(r[4] * factor);
-              r[6] = Math.round(r[6] * factor);
-              var delta = Math.round(5 * Math.log(blendedGrowth) / Math.log(2));
-              r[5] = Math.max(0, Math.min(100, r[5] + delta));
+            if (!(typeof fresh === "number" && isFinite(fresh) && fresh > 0)) { stale.push(slug); continue; }
+            var newImplied;
+            if (typeof ref === "number" && isFinite(ref) && ref > 0) {
+              // Same rule as the entry: implied = size baseline x
+              // category factor, so the re-price is the ratio of the
+              // two baselines at the fresh and the reference TVL.
+              newImplied = r[9] * (modelImplied(fresh, r[1]) / modelImplied(ref, r[1]));
             } else {
               // TVL reported again after having none: price from the
-              // size baseline with the category's median residual.
-              var resid = catMedianResid[r[1]] || 1;
-              var newVal = modelBaseline(fresh) * resid;
-              var f2 = r[2] > 0 ? newVal / r[2] : 1;
-              r[2] = Math.round(newVal);
-              r[3] = Math.round(r[3] * f2);
-              r[4] = Math.round(r[4] * f2);
-              r[6] = Math.round(r[6] * f2);
+              // size baseline with the category factor, straight.
+              newImplied = modelImplied(fresh, r[1]);
             }
+            newImplied = Math.max(1, Math.round(newImplied));
+            var odds = oddsForAge(r[15]);
+            var newExpected = Math.round(newImplied * odds);
+            var factor = r[9] > 0 ? newImplied / r[9] : 1;
+            r[9] = newImplied;
+            r[2] = newExpected;
+            r[10] = odds;
+            r[3] = Math.max(1, Math.round(r[3] * factor));
+            r[4] = Math.max(1, Math.round(r[4] * factor));
+            r[6] = Math.round(r[6] * factor);
+            var econ = farmEconomicsFor(newExpected, r[15], r[13]);
+            r[11] = econ.netPerHour;
+            r[12] = econ.breakEven;
             refTvlMap[slug] = fresh;
             updated++;
           }
@@ -3258,7 +3895,10 @@ var BOARD_TOTAL = 1506726482;
            page sits open; after a failed refresh it keeps counting
            from the last good update. */
         function fmtRelative(ms) {
-          var diff = Date.now() - (ms || Date.now());
+          // A non-numeric timestamp (e.g. from a tampered cache) used
+          // to render as "Updated NaN days ago".
+          if (typeof ms !== "number" || !isFinite(ms)) ms = Date.now();
+          var diff = Date.now() - ms;
           if (diff < 0) diff = 0;
           var mins = Math.floor(diff / 60000);
           if (mins < 1) return "Updated just now";
@@ -3271,7 +3911,7 @@ var BOARD_TOTAL = 1506726482;
           return days === 1 ? "Updated 1 day ago" : "Updated " + days + " days ago";
         }
         function renderFreshnessLabel() {
-          if (freshnessEl) freshnessEl.textContent = "· " + fmtRelative(lastUpdatedMs || boardShownMs);
+          if (freshnessEl) freshnessEl.textContent = "· " + fmtRelative(lastUpdatedMs || boardShownMs) + (refreshFailed ? " — couldn't refresh just now, showing the last good data" : "");
         }
         function updateFreshnessUI() {
           renderFreshnessLabel();
@@ -3280,15 +3920,15 @@ var BOARD_TOTAL = 1506726482;
           var st = document.getElementById("statTotal");
           if (st) st.textContent = fmtCompact(BOARD_TOTAL);
           var ft = document.getElementById("footerTotal");
-          if (ft) ft.textContent = fmtMoney(BOARD_TOTAL) + " total implied value";
+          if (ft) ft.textContent = fmtMoney(BOARD_IMPLIED_TOTAL) + " total implied value · " + fmtMoney(BOARD_TOTAL) + " expected";
         }
         function setUpdating(on) { if (updatingEl) updatingEl.hidden = !on; }
         function saveBoardCache() {
           try {
             var rowsCache = {};
-            ALL.forEach(function (r) { rowsCache[r[8]] = [r[2], r[3], r[4], r[5], r[6]]; });
+            ALL.forEach(function (r) { rowsCache[r[8]] = [r[2], r[3], r[4], r[5], r[6], r[9], r[10], r[11], r[12]]; });
             localStorage.setItem(BOARD_CACHE_KEY, JSON.stringify({
-              savedAt: lastUpdatedMs, dataAsOf: DATA_AS_OF, total: BOARD_TOTAL,
+              savedAt: lastUpdatedMs, dataAsOf: DATA_AS_OF, total: BOARD_TOTAL, impliedTotal: BOARD_IMPLIED_TOTAL,
               order: ALL.map(function (r) { return r[8]; }), rows: rowsCache,
               staleDate: STALE_DATE, refTvl: refTvl
             }));
@@ -3298,13 +3938,28 @@ var BOARD_TOTAL = 1506726482;
           var raw = null;
           try { raw = localStorage.getItem(BOARD_CACHE_KEY); } catch (e) {}
           if (!raw) return null;
+          function clearCache() { try { localStorage.removeItem(BOARD_CACHE_KEY); } catch (e) {} }
           var cache = null;
-          try { cache = JSON.parse(raw); } catch (e) { return null; }
-          if (!cache || !cache.rows || !cache.savedAt) return null;
+          try { cache = JSON.parse(raw); } catch (e) { clearCache(); return null; }
+          // A well-formed cache can still carry wrong-type values
+          // (tampered or stale storage): validate every field before
+          // it touches the board, or a "$NaN" row reorders the board.
+          if (!cache || typeof cache !== "object" || !cache.rows || typeof cache.rows !== "object"
+            || typeof cache.savedAt !== "number" || !isFinite(cache.savedAt)) { clearCache(); return null; }
+          if ((cache.total !== undefined && (typeof cache.total !== "number" || !isFinite(cache.total)))
+            || (cache.impliedTotal !== undefined && (typeof cache.impliedTotal !== "number" || !isFinite(cache.impliedTotal)))) { clearCache(); return null; }
+          if (cache.order !== undefined && (!Array.isArray(cache.order) || cache.order.length !== ALL.length
+            || cache.order.some(function (s) { return typeof s !== "string"; }))) { clearCache(); return null; }
+          var validRow = false;
           ALL.forEach(function (r) {
             var c = cache.rows[r[8]];
-            if (c) { r[2] = c[0]; r[3] = c[1]; r[4] = c[2]; r[5] = c[3]; r[6] = c[4]; }
+            if (!c) return;
+            if (!Array.isArray(c) || c.length < 9) return;
+            for (var i = 0; i < 9; i++) { if (typeof c[i] !== "number" || !isFinite(c[i])) return; }
+            validRow = true;
+            r[2] = c[0]; r[3] = c[1]; r[4] = c[2]; r[5] = c[3]; r[6] = c[4]; r[9] = c[5]; r[10] = c[6]; r[11] = c[7]; r[12] = c[8];
           });
+          if (!validRow) { clearCache(); return null; }
           if (cache.order && cache.order.length === ALL.length) {
             var pos = {};
             cache.order.forEach(function (s, i) { pos[s] = i; });
@@ -3313,9 +3968,16 @@ var BOARD_TOTAL = 1506726482;
             ALL.sort(function (a, b) { return b[2] - a[2]; });
           }
           if (typeof cache.total === "number") BOARD_TOTAL = cache.total;
-          if (cache.dataAsOf) DATA_AS_OF = cache.dataAsOf;
-          if (cache.staleDate) Object.keys(cache.staleDate).forEach(function (k) { STALE_DATE[k] = cache.staleDate[k]; STALE_SLUGS[k] = 1; });
-          if (cache.refTvl) Object.keys(cache.refTvl).forEach(function (k) { refTvl[k] = cache.refTvl[k]; });
+          if (typeof cache.impliedTotal === "number") BOARD_IMPLIED_TOTAL = cache.impliedTotal;
+          else BOARD_IMPLIED_TOTAL = ALL.reduce(function (sum, r) { return sum + r[9]; }, 0);
+          if (cache.dataAsOf && typeof cache.dataAsOf === "string") DATA_AS_OF = cache.dataAsOf;
+          if (cache.staleDate && typeof cache.staleDate === "object") Object.keys(cache.staleDate).forEach(function (k) {
+            var d = cache.staleDate[k];
+            if (typeof d === "string" && !isNaN(Date.parse(d))) { STALE_DATE[k] = d; STALE_SLUGS[k] = 1; }
+          });
+          if (cache.refTvl && typeof cache.refTvl === "object") Object.keys(cache.refTvl).forEach(function (k) {
+            if (typeof cache.refTvl[k] === "number" && isFinite(cache.refTvl[k]) && cache.refTvl[k] > 0) refTvl[k] = cache.refTvl[k];
+          });
           lastUpdatedMs = cache.savedAt;
           return cache;
         }
@@ -3323,7 +3985,7 @@ var BOARD_TOTAL = 1506726482;
           function parse(list) {
             if (!Array.isArray(list)) throw new Error("unexpected DefiLlama response");
             var map = {}, n = 0;
-            list.forEach(function (p) { if (p && p.slug && typeof p.tvl === "number" && p.tvl > 0) { map[p.slug] = p.tvl; n++; } });
+            list.forEach(function (p) { if (p && p.slug && typeof p.tvl === "number" && isFinite(p.tvl) && p.tvl > 0) { map[p.slug] = p.tvl; n++; } });
             if (!n) throw new Error("empty DefiLlama response");
             return map;
           }
@@ -3341,7 +4003,13 @@ var BOARD_TOTAL = 1506726482;
               var xhr = new XMLHttpRequest();
               xhr.open("GET", LLAMA_URL, true);
               xhr.timeout = 25000;
-              xhr.onload = function () { try { resolve(parse(JSON.parse(xhr.responseText))); } catch (e) { reject(e); } };
+              xhr.onload = function () {
+                // The fetch path rejects on !res.ok — the XHR path
+                // must do the same, or a 500 with a body is accepted
+                // as a valid re-price and poisons the board + cache.
+                if (xhr.status < 200 || xhr.status >= 300) { reject(new Error("HTTP " + xhr.status)); return; }
+                try { resolve(parse(JSON.parse(xhr.responseText))); } catch (e) { reject(e); }
+              };
               xhr.onerror = function () { reject(new Error("network error")); };
               xhr.ontimeout = function () { reject(new Error("request timed out")); };
               xhr.send(null);
@@ -3368,8 +4036,14 @@ var BOARD_TOTAL = 1506726482;
             });
             ALL.sort(function (a, b) { return b[2] - a[2]; });
             BOARD_TOTAL = ALL.reduce(function (sum, r) { return sum + r[2]; }, 0);
-            DATA_AS_OF = new Date().toISOString().slice(0, 10);
+            BOARD_IMPLIED_TOTAL = ALL.reduce(function (sum, r) { return sum + r[9]; }, 0);
+            // Only stamp today's date when the whole board was
+            // re-priced: a guest refresh only touches the top 10, and
+            // stamping the date would claim the other 168 rows are
+            // fresh when they still hold the snapshot values.
+            if (hasAccess()) DATA_AS_OF = new Date().toISOString().slice(0, 10);
             lastUpdatedMs = Date.now();
+            refreshFailed = false;
             saveBoardCache();
             updateFreshnessUI();
             render();
@@ -3377,10 +4051,12 @@ var BOARD_TOTAL = 1506726482;
             setUpdating(false);
             return true;
           }).catch(function () {
-            // A failed refresh fails silently: the last good board
-            // stays on screen, the freshness label keeps counting up
-            // from the last good update, and the next 20-minute tick
-            // tries again. No warning is shown anywhere.
+            // A failed refresh keeps the last good board on screen
+            // and says so in the freshness label — a dead connection
+            // must not look like a fresh board — and the next
+            // 20-minute tick tries again. No warning is shown anywhere.
+            refreshFailed = true;
+            renderFreshnessLabel();
             refreshInFlight = false;
             setUpdating(false);
             return false;
@@ -3394,6 +4070,9 @@ var BOARD_TOTAL = 1506726482;
           boardAgeMs: boardAgeMs,
           REFRESH_MS: REFRESH_MS,
           repriceRows: tlrRepriceRows,
+          modelImplied: modelImplied, oddsForAge: oddsForAge, farmEconomicsFor: farmEconomicsFor,
+          getBoardTotal: function () { return BOARD_TOTAL; },
+          getImpliedTotal: function () { return BOARD_IMPLIED_TOTAL; },
           formatRelative: fmtRelative,
           renderFreshnessLabel: renderFreshnessLabel,
           getLastUpdatedMs: function () { return lastUpdatedMs; }
@@ -3480,6 +4159,7 @@ var BOARD_TOTAL = 1506726482;
           isOpen = true;
           panel.classList.add("open");
           panel.setAttribute("aria-hidden", "false");
+          panel.inert = false;
           if (backdrop && isPhone()) backdrop.classList.add("show");
           if (!anyModalOpen()) document.body.style.overflow = isPhone() ? "hidden" : "";
           if (closeBtn) closeBtn.focus();
@@ -3488,6 +4168,9 @@ var BOARD_TOTAL = 1506726482;
           isOpen = false;
           panel.classList.remove("open");
           panel.setAttribute("aria-hidden", "true");
+          // Off-screen is not enough: without inert the closed
+          // panel's buttons stay in the Tab order.
+          panel.inert = true;
           if (backdrop) backdrop.classList.remove("show");
           if (!anyModalOpen() && document.body.style.overflow === "hidden") document.body.style.overflow = "";
         }
@@ -3506,13 +4189,15 @@ var BOARD_TOTAL = 1506726482;
         function syncPanel() {
           var user = window.__tlrUser || null;
           var access = window.__tlrAccess || { kind: "signed-out" };
+          var isAdmin = !!(access && access.kind === "admin");
           var badge = document.getElementById("planStatus");
           if (user) {
             var nm = user.name || user.displayName || "";
             avatarEl.textContent = (nm || user.email || "?").trim().charAt(0).toUpperCase() || "?";
             nameEl.textContent = nm || "Signed in";
             emailEl.textContent = user.email || "";
-            badgeEl.textContent = (badge && badge.textContent) ? badge.textContent
+            badgeEl.textContent = isAdmin ? "Admin · full access"
+              : (badge && badge.textContent) ? badge.textContent
               : (access.kind === "trial" ? (access.plan || "Pro") + " trial · " + access.daysLeft + " days left"
               : access.kind === "paid" ? (access.plan || "Pro") + " · active · " + access.daysLeft + " days left"
               : "Scout — free");
@@ -3537,6 +4222,7 @@ var BOARD_TOTAL = 1506726482;
             currentPlanEl.appendChild(document.createTextNode("Current plan: "));
             var st = document.createElement("strong");
             if (!user) st.textContent = "Scout — free";
+            else if (isAdmin) st.textContent = "Admin · full access";
             else if (access.kind === "trial") st.textContent = (access.plan || "Pro") + " trial · " + access.daysLeft + (access.daysLeft === 1 ? " day" : " days") + " left";
             else if (access.kind === "paid") st.textContent = (access.plan || "Pro") + " · active · " + access.daysLeft + (access.daysLeft === 1 ? " day" : " days") + " left";
             else if (access.kind === "trial-used") st.textContent = "Scout — free (trial used)";
@@ -3544,22 +4230,221 @@ var BOARD_TOTAL = 1506726482;
             currentPlanEl.appendChild(st);
           }
           if (planEndsEl) {
-            if (member && access.until instanceof Date) {
+            if (isAdmin) { planEndsEl.hidden = true; planEndsEl.textContent = ""; }
+            else if (member && access.until instanceof Date) {
               planEndsEl.hidden = false;
               planEndsEl.textContent = (access.kind === "trial" ? "Your trial ends " : "Your plan runs until ") + fmtDate(access.until) + ".";
             } else { planEndsEl.hidden = true; planEndsEl.textContent = ""; }
           }
           if (trialBtn) {
             // No start-trial button for accounts already on a trial or a
-            // paid plan, or that have already used their one trial.
-            trialBtn.hidden = !!member || (access && access.kind === "trial-used");
+            // paid plan, or that have already used their one trial —
+            // and never for the owner, who already has full access.
+            trialBtn.hidden = !!member || (access && access.kind === "trial-used") || isAdmin;
           }
+          // The owner never pays himself: hide the panel's payment
+          // rows and the pay note, and show them again for any other
+          // account.
+          panel.querySelectorAll(".panel-pay-row").forEach(function (row) { row.hidden = isAdmin; });
+          var planNote = document.querySelector("#panelPlanSection .chain-note");
+          if (planNote) planNote.hidden = isAdmin;
+          syncAdmin();
+        }
+
+        /* The Admin section is built in code and only ever put into
+           the page for the owner — it is not in the static HTML, so
+           a guest or another user finds no "Admin" hint in the page
+           source or the DOM at all. The check only hides the
+           section; the real gate is the Firestore rules (see the
+           note in the account script): until those rules let the
+           owner read every users/{uid} document, the list call is
+           denied and the section says so in plain words instead of
+           showing a raw error or a blank list. All user-supplied
+           text (names, emails, feedback) is rendered with
+           textContent only, never innerHTML, so a message can never
+           run code on this page. */
+        var adminSection = null;
+        var adminRefreshBtn = null;
+        var adminStatusEl = null;
+        var adminSummaryEl = null;
+        var adminListEl = null;
+        var adminLoaded = false;
+        var adminLoading = false;
+        var adminLoadSeq = 0;
+        function buildAdminSection() {
+          if (adminSection) return adminSection;
+          var sec = document.createElement("section");
+          sec.className = "panel-section";
+          sec.id = "panelAdminSection";
+          sec.setAttribute("aria-label", "Admin");
+          sec.innerHTML = '<h3><span class="p-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/></svg></span><span class="panel-label">Admin</span></h3>'
+            + '<div class="panel-section-body"><p class="admin-note">Only you see this — it shows when you are signed in as the owner. A list of every account, their plan and trial, their feedback, and their payments.</p>'
+            + '<button class="btn btn-ghost" id="adminRefreshBtn" type="button" style="width:100%;">Refresh list</button>'
+            + '<div class="admin-status" id="adminStatus" role="status"></div><div id="adminSummary"></div><div id="adminList"></div></div>';
+          adminSection = sec;
+          adminRefreshBtn = sec.querySelector("#adminRefreshBtn");
+          adminStatusEl = sec.querySelector("#adminStatus");
+          adminSummaryEl = sec.querySelector("#adminSummary");
+          adminListEl = sec.querySelector("#adminList");
+          if (adminRefreshBtn) adminRefreshBtn.addEventListener("click", function () { adminLoaded = false; loadAdmin(true); });
+          var h = sec.querySelector("h3");
+          if (h) h.addEventListener("click", function () {
+            if (panel.classList.contains("collapsed") && !isPhone()) { saveCollapsed(false); applyCollapsed(); }
+          });
+          return sec;
+        }
+        function isOwnerUser(user) {
+          if (!user || !user.email) return false;
+          if (window.TLR && window.TLR.isOwnerEmail) return window.TLR.isOwnerEmail(user.email);
+          return String(user.email).trim().toLowerCase() === "brightikpeme773@gmail.com";
+        }
+        function adminDate(iso) {
+          if (!iso) return "—";
+          try { return fmtDate(new Date(iso)); } catch (e) { return String(iso); }
+        }
+        function adminAccessLabel(u) {
+          var days = (typeof u.daysLeft === "number" && isFinite(u.daysLeft)) ? u.daysLeft : null;
+          if (u.accessKind === "admin") return "Admin · full access";
+          if (u.accessKind === "paid") return days === null ? "Paid" : "Paid · " + days + (days === 1 ? " day" : " days") + " left";
+          if (u.accessKind === "trial") return days === null ? "Trial" : "Trial · " + days + (days === 1 ? " day" : " days") + " left";
+          if (u.accessKind === "trial-used") return "Trial used · free preview";
+          return "Free preview";
+        }
+        function adminText(tag, text, cls) {
+          var el = document.createElement(tag);
+          if (cls) el.className = cls;
+          el.textContent = text;
+          return el;
+        }
+        function renderAdmin(users, more) {
+          adminListEl.innerHTML = "";
+          var totalFb = 0, totalPay = 0;
+          users.forEach(function (u) { totalFb += (u.feedback || []).length; totalPay += (u.payments || []).length; });
+          adminSummaryEl.innerHTML = "";
+          adminSummaryEl.appendChild(adminText("p", users.length + (users.length === 1 ? " user" : " users") + " · " + totalFb + (totalFb === 1 ? " feedback message" : " feedback messages") + " · " + totalPay + (totalPay === 1 ? " payment" : " payments") + (more ? " · showing the first 100" : ""), "admin-summary"));
+          if (!users.length) {
+            adminListEl.appendChild(adminText("p", "No users yet.", "admin-empty"));
+            return;
+          }
+          users.forEach(function (u) {
+            var card = document.createElement("div");
+            card.className = "admin-user";
+            card.appendChild(adminText("div", (u.name || u.email || "No name") + (u.founding ? " · Founding" : ""), "admin-user-name"));
+            if (u.email) card.appendChild(adminText("div", u.email, "admin-user-email"));
+            var meta = document.createElement("div");
+            meta.className = "admin-user-meta";
+            meta.appendChild(adminText("div", "Plan: " + (u.plan || "Scout") + " — " + adminAccessLabel(u)));
+            meta.appendChild(adminText("div", "Paid until: " + adminDate(u.paidUntil)));
+            meta.appendChild(adminText("div", "Trial: " + (u.trialUsed ? "used" : "not used") + (u.trialStart ? " · started " + adminDate(u.trialStart) : "") + (u.trialEnd ? " · ended " + adminDate(u.trialEnd) : "")));
+            meta.appendChild(adminText("div", "Joined / last login: not stored on this page (the account only records trial and payment dates)."));
+            card.appendChild(meta);
+            var fbTitle = adminText("div", "Feedback (" + (u.feedback || []).length + ")", "admin-sub");
+            card.appendChild(fbTitle);
+            if (!(u.feedback || []).length) {
+              card.appendChild(adminText("p", "No feedback from this user yet.", "admin-empty"));
+            }
+            (u.feedback || []).slice().sort(function (a, b) { return String(b.at || "") < String(a.at || "") ? -1 : (String(b.at || "") > String(a.at || "") ? 1 : 0); }).forEach(function (f) {
+              var fb = document.createElement("div");
+              fb.className = "admin-fb";
+              var head = document.createElement("div");
+              head.appendChild(adminText("span", f.type || "Feedback", "admin-fb-type"));
+              head.appendChild(document.createTextNode(" · "));
+              head.appendChild(adminText("span", adminDate(f.at), "admin-fb-date"));
+              fb.appendChild(head);
+              fb.appendChild(adminText("div", f.message || "", "admin-fb-msg"));
+              card.appendChild(fb);
+            });
+            var payTitle = adminText("div", "Payments (" + (u.payments || []).length + ")", "admin-sub");
+            card.appendChild(payTitle);
+            if (!(u.payments || []).length) {
+              card.appendChild(adminText("p", "No payments from this user yet.", "admin-empty"));
+            }
+            (u.payments || []).forEach(function (p) {
+              var pay = document.createElement("div");
+              pay.className = "admin-pay";
+              pay.appendChild(adminText("div", (p.plan || "—") + " · " + (p.amountUsdc === null ? "—" : "$" + p.amountUsdc + " USDC") + " · " + (p.period || "—") + " · " + (p.network || "—")));
+              if (p.txHash) pay.appendChild(adminText("div", "Tx: " + p.txHash));
+              pay.appendChild(adminText("div", "Verified: " + adminDate(p.verifiedAt)));
+              card.appendChild(pay);
+            });
+            adminListEl.appendChild(card);
+          });
+        }
+        function loadAdmin(force) {
+          if (adminLoading) return;
+          if (!window.TLR || !window.TLR.loadAdminUsers) {
+            adminStatusEl.textContent = "Admin couldn’t load just now — the account service is still loading. Try again in a moment.";
+            return;
+          }
+          adminLoading = true;
+          var seq = ++adminLoadSeq;
+          adminStatusEl.className = "admin-status";
+          adminStatusEl.textContent = "Loading users…";
+          window.TLR.loadAdminUsers().then(function (res) {
+            // A load that finished after sign-out (or after a newer
+            // load started) is stale: drop it instead of rendering
+            // another account's data into a signed-out page.
+            if (seq !== adminLoadSeq || !isOwnerUser(window.__tlrUser)) return;
+            adminLoading = false;
+            adminLoaded = true;
+            adminStatusEl.textContent = "";
+            renderAdmin(res.users || [], !!res.more);
+          }).catch(function (err) {
+            if (seq !== adminLoadSeq || !isOwnerUser(window.__tlrUser)) { adminLoading = false; return; }
+            adminLoading = false;
+            adminStatusEl.className = "admin-status err";
+            if (err && err.code === "admin-denied") {
+              adminStatusEl.textContent = "Admin access isn't switched on yet — update the Firestore rules (see the note in the code).";
+            } else {
+              // Don't repeat the raw server text to the owner — a
+              // plain retry message is enough here.
+              adminStatusEl.textContent = "Couldn't load users — check your connection and try again.";
+            }
+            adminSummaryEl.innerHTML = "";
+            adminListEl.innerHTML = "";
+          });
+        }
+        function syncAdmin() {
+          var user = window.__tlrUser || null;
+          if (!isOwnerUser(user)) {
+            // Cancel any in-flight load and take the section out of
+            // the page entirely, so no other user's data can land in
+            // it after sign-out.
+            adminLoadSeq++;
+            adminLoading = false;
+            adminLoaded = false;
+            if (adminSection && adminSection.parentNode) adminSection.parentNode.removeChild(adminSection);
+            return;
+          }
+          buildAdminSection();
+          if (adminSection && !adminSection.parentNode) panel.appendChild(adminSection);
+          adminSection.hidden = false;
+          if (!adminLoaded && !adminLoading) loadAdmin();
         }
 
         if (menuBtn) menuBtn.addEventListener("click", togglePanel);
         if (closeBtn) closeBtn.addEventListener("click", closePanel);
         if (backdrop) backdrop.addEventListener("click", closePanel);
         document.addEventListener("keydown", function (e) { if (e.key === "Escape" && isOpen) closePanel(); });
+        // Focus trap for every modal on the page (auth, payment,
+        // trial popup): Tab / Shift+Tab cycle inside the open
+        // dialog instead of escaping to the page behind it.
+        document.addEventListener("keydown", function (e) {
+          if (e.key !== "Tab") return;
+          var open = document.querySelector(".modal-backdrop.open");
+          if (!open) return;
+          var focusables = Array.prototype.slice.call(open.querySelectorAll(
+            'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )).filter(function (el) { return el.offsetParent !== null || el === document.activeElement; });
+          if (!focusables.length) return;
+          var first = focusables[0], last = focusables[focusables.length - 1];
+          if (!open.contains(document.activeElement)) { e.preventDefault(); first.focus(); return; }
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        });
+        // The panel starts closed (off-screen): keep it out of the
+        // Tab order until it is opened.
+        panel.inert = true;
         if (toggleBtn) toggleBtn.addEventListener("click", function () {
           var next = !panel.classList.contains("collapsed");
           saveCollapsed(next);
